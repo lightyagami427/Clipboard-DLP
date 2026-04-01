@@ -1,6 +1,7 @@
 """
 UPDATED clipboard_monitor.py
 Integrated with enhanced security_callback.py (LRU cache)
+Added: Image clipboard support with size limit + OCR text extraction
 """
 
 import win32clipboard
@@ -25,6 +26,36 @@ import requests
 import hashlib
 import uuid
 from collections import OrderedDict
+import io
+
+try:
+    from windows_toasts import Toast, WindowsToaster
+    TOAST_AVAILABLE = True
+except ImportError:
+    TOAST_AVAILABLE = False
+
+# ── Image / OCR dependencies (optional — graceful fallback if not installed)
+try:
+    from PIL import Image, ImageGrab
+    PIL_AVAILABLE = True
+except ImportError:
+    PIL_AVAILABLE = False
+
+try:
+    import pytesseract
+    # Point to the default Windows install path so it works without editing PATH
+    pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    TESSERACT_AVAILABLE = True
+except ImportError:
+    TESSERACT_AVAILABLE = False
+
+# ── Image size limits
+IMAGE_MAX_BYTES  = 10 * 1024 * 1024   # 10 MB  – images larger than this are skipped
+IMAGE_MAX_PIXELS = 4000 * 4000        # 16 MP  – very large canvases are skipped (OCR is slow)
+
+# ── File Scanning limits & config
+FILE_MAX_BYTES = 5 * 1024 * 1024      # 5 MB limit
+TEXT_EXTENSIONS = {'.txt', '.csv', '.log', '.json', '.xml', '.py', '.js', '.html', '.md', '.sql'}
 
 # Initialize Django environment so the PolicyEngine can read the database
 import os
@@ -98,6 +129,10 @@ class ClipboardMonitorAgent:
         self.logger.info('Clipboard Agent Initialized')
         self.logger.info(f"Key Generated - Secret Key is : {self.secret_key}")
         self.logger.info("✅ Using LRU Cache (max 1000 entries)")
+        if TOAST_AVAILABLE:
+            self.toaster = WindowsToaster("Clipboard DLP")
+        else:
+            self.toaster = None
 
     def _load_key(self, path, is_private=False):
         try:
@@ -183,70 +218,190 @@ class ClipboardMonitorAgent:
             return enc_data
 
     
-    def _handle_clipboard_changes(self,source_app):
-        self.current_source_app=source_app
+    # ──────────────────────────────────────────
+    # IMAGE SUPPORT
+    # ──────────────────────────────────────────
+
+    def _extract_text_from_clipboard_image(self) -> str | None:
+        """
+        Grab the image currently on the clipboard, enforce size limits,
+        run OCR, and return extracted text (or None if unavailable/too large).
+        Called with the clipboard already CLOSED to avoid lock conflicts.
+        """
+        if not PIL_AVAILABLE:
+            self.logger.warning("⚠️ Pillow not installed – image OCR skipped (pip install Pillow)")
+            return None
+        if not TESSERACT_AVAILABLE:
+            self.logger.warning("⚠️ pytesseract not installed – image OCR skipped (pip install pytesseract)")
+            return None
+
+        try:
+            image = ImageGrab.grabclipboard()
+            if image is None:
+                return None
+
+            # ── Pixel count limit (avoids slow OCR on huge images)
+            w, h = image.size
+            if w * h > IMAGE_MAX_PIXELS:
+                self.logger.warning(
+                    f"🖼️ Image too large ({w}×{h} = {w*h:,} px > {IMAGE_MAX_PIXELS:,} px limit) – skipping OCR"
+                )
+                return None
+
+            # ── Byte-size limit (estimate via in-memory PNG save)
+            with io.BytesIO() as buf:
+                image.save(buf, format="PNG")
+                byte_size = buf.tell()
+
+            if byte_size > IMAGE_MAX_BYTES:
+                self.logger.warning(
+                    f"🖼️ Image too large ({byte_size / 1024 / 1024:.1f} MB > "
+                    f"{IMAGE_MAX_BYTES / 1024 / 1024:.0f} MB limit) – skipping OCR"
+                )
+                return None
+
+            self.logger.info(f"🖼️ Image: {w}×{h} px, ~{byte_size/1024:.0f} KB — running OCR...")
+
+            # ── OCR
+            ocr_text = pytesseract.image_to_string(image, timeout=10).strip()
+            if not ocr_text:
+                self.logger.info("🖼️ OCR complete — no text found in image")
+                return None
+
+            self.logger.info(f"🖼️ OCR extracted {len(ocr_text)} chars from image")
+            return ocr_text
+
+        except RuntimeError as e:
+            # pytesseract timeout
+            self.logger.error(f"🖼️ OCR timed out: {e}")
+            return None
+        except Exception as e:
+            self.logger.error(f"🖼️ Image OCR failed: {e}")
+            return None
+
+    def _run_security_analysis_async(self, plain_text: str, source_app: str, label: str = "TEXT"):
+        """Shared async helper: hash-cache → security_callback. Reused for text and image OCR."""
+        def _worker():
+            try:
+                text_hash = hashlib.md5(plain_text.encode()).hexdigest()
+
+                if text_hash in self.detection_cache:
+                    self.current_detection_result = self.detection_cache[text_hash]
+                    self.logger.info(f"✅ [{label}] Using cached detection result")
+                    return
+
+                self.logger.info(f"🔍 [{label}] Running security analysis ({len(plain_text)} chars)...")
+                result = security_callback(plain_text, source_app, "Unknown")
+
+                self.detection_cache[text_hash] = result
+                self.current_detection_result = result
+
+                self.logger.info(f"✅ [{label}] Detection complete:")
+                self.logger.info(f"   Action:   {result['action_status']}")
+                self.logger.info(f"   Severity: {result['severity_score']:.2f}")
+                self.logger.info(f"   Summary:  {result['summary']}")
+                self.logger.info(f"   Cache size: {len(self.detection_cache)}")
+            except Exception as e:
+                self.logger.error(f"❌ [{label}] Security analysis failed: {e}")
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    # ──────────────────────────────────────────
+    # CLIPBOARD CHANGE HANDLER
+    # ──────────────────────────────────────────
+
+    def _handle_clipboard_changes(self, source_app):
+        self.current_source_app = source_app
         try:
             win32clipboard.OpenClipboard()
-            content = None
-            plain_text=None
+            content    = None
+            plain_text = None
+            is_image   = False
 
             if win32clipboard.IsClipboardFormatAvailable(win32clipboard.CF_HDROP):
-                files=win32clipboard.GetClipboardData(win32clipboard.CF_HDROP)
-                content=f"[file-path]\n{files}"
+                # ── File path copied — read contents asynchronously
+                files = win32clipboard.GetClipboardData(win32clipboard.CF_HDROP)
+                content = f"[FILE-PATHS]\n{files}"
                 win32clipboard.CloseClipboard()
                 self.logger.info(f"📁 File(s) copied: {files}")
-                return  
+                
+                # Filter, read, and analyse
+                def _scan_files_and_analyse():
+                    combined_text = ""
+                    total_read = 0
+                    file_names = []
+                    
+                    for fpath in files:
+                        path_obj = Path(fpath)
+                        if not path_obj.is_file():
+                            continue
+                        if path_obj.suffix.lower() not in TEXT_EXTENSIONS:
+                            continue
+                        try:
+                            if path_obj.stat().st_size > FILE_MAX_BYTES:
+                                continue
+                            with open(path_obj, 'r', encoding='utf-8', errors='ignore') as f:
+                                file_content = f.read(FILE_MAX_BYTES - total_read)
+                                if file_content:
+                                    combined_text += f"\n--- FILE: {path_obj.name} ---\n{file_content}"
+                                    total_read += len(file_content)
+                                    file_names.append(path_obj.name)
+                        except Exception as e:
+                            self.logger.error(f"📁 Could not read {path_obj.name}: {e}")
+                            
+                        if total_read >= FILE_MAX_BYTES:
+                            break
+                            
+                    if combined_text and SECURITY_CALLBACK_AVAILABLE:
+                        label = f"FILE({file_names[0] if file_names else '...'})"
+                        self._run_security_analysis_async(combined_text, self.current_source_app, label=label)
+                
+                threading.Thread(target=_scan_files_and_analyse, daemon=True).start()
+                return
+
             elif win32clipboard.IsClipboardFormatAvailable(win32con.CF_UNICODETEXT):
+                # ── Plain text copied
                 text = win32clipboard.GetClipboardData(win32con.CF_UNICODETEXT)
                 if text.startswith("ENC:"):
                     win32clipboard.CloseClipboard()
                     return
-                content = f"[TEXT]\n{text}"
-                plain_text=text
-                encrypted_text=self._encrypt_data(text)
+                content    = f"[TEXT]\n{text}"
+                plain_text = text
+                encrypted_text = self._encrypt_data(text)
                 self.logger.info(f"encrypted text is {encrypted_text[:50]}...")
                 win32clipboard.EmptyClipboard()
-                win32clipboard.SetClipboardData(win32clipboard.CF_UNICODETEXT,encrypted_text)
+                win32clipboard.SetClipboardData(win32clipboard.CF_UNICODETEXT, encrypted_text)
                 win32clipboard.CloseClipboard()
+
+            elif (PIL_AVAILABLE and
+                  win32clipboard.IsClipboardFormatAvailable(win32con.CF_BITMAP) or
+                  win32clipboard.IsClipboardFormatAvailable(win32con.CF_DIB)):
+                # ── Image copied — close clipboard first, then grab via PIL
+                win32clipboard.CloseClipboard()
+                is_image = True
+                content  = "[IMAGE]"
+
             else:
                 win32clipboard.CloseClipboard()
 
-            if content and content != self.last_content:
-                self.last_content = content
-                self.logger.info(f"Copied From {self.current_source_app}")
-                if plain_text and SECURITY_CALLBACK_AVAILABLE:
-                    def async_security_analysis():
-                        try:
-                            text_hash=hashlib.md5(plain_text.encode()).hexdigest()
-                            
-                            # ✅ LRU Cache lookup
-                            if text_hash in self.detection_cache:
-                                self.current_detection_result = self.detection_cache[text_hash]
-                                self.logger.info(f"✅ Using cached detection result")
-                                return
-                            
-                            self.logger.info(f"🔍 Running security analysis...")
-                            result = security_callback(
-                                plain_text,
-                                source_app,
-                                "Unknown"
-                            )
-                            
-                            # ✅ LRU Cache storage
-                            self.detection_cache[text_hash] = result
-                            self.current_detection_result = result
-                            
-                            self.logger.info(f"✅ Detection complete:")
-                            self.logger.info(f"   Action: {result['action_status']}")
-                            self.logger.info(f"   Severity: {result['severity_score']:.2f}")
-                            self.logger.info(f"   Summary: {result['summary']}")
-                            self.logger.info(f"   Cache size: {len(self.detection_cache)}")
-                        except Exception as e:
-                            self.logger.error(f"❌ Security analysis failed: {e}")
-                    threading.Thread(
-                        target=async_security_analysis,
-                        daemon=True
-                    ).start()
+            if not content or content == self.last_content:
+                return
+
+            self.last_content = content
+            self.logger.info(f"Copied From {self.current_source_app}")
+
+            if is_image:
+                # OCR runs in background thread to keep the monitor responsive
+                def _ocr_and_analyse():
+                    ocr_text = self._extract_text_from_clipboard_image()
+                    if ocr_text and SECURITY_CALLBACK_AVAILABLE:
+                        self._run_security_analysis_async(ocr_text, source_app, label="IMAGE-OCR")
+                    elif not ocr_text:
+                        self.logger.info("🖼️ No text extracted from image — nothing to analyse")
+                threading.Thread(target=_ocr_and_analyse, daemon=True).start()
+
+            elif plain_text and SECURITY_CALLBACK_AVAILABLE:
+                self._run_security_analysis_async(plain_text, source_app, label="TEXT")
 
         except Exception as e:
             try:
@@ -255,6 +410,31 @@ class ClipboardMonitorAgent:
                 pass
             self.logger.error(f"Error reading clipboard: {e}")
     
+    def _evaluate_current_payload(self, destination_app):
+        """Helper to check current_detection_result against policy"""
+        action = "ALLOWED"
+        severity = 0.0
+        summary = "No analysis available"
+        policy_applied = None
+        
+        if SECURITY_CALLBACK_AVAILABLE and self.current_detection_result:
+            cached_findings = self.current_detection_result.get('findings', [])
+            
+            from security_callback import PolicyEngine
+            policy = PolicyEngine()
+            final_decision = policy.evaluate(
+                cached_findings,
+                self.current_source_app or "Unknown",
+                destination_app
+            )
+            
+            action = final_decision['action_status']
+            severity = final_decision['severity_score']
+            summary = final_decision['summary']
+            policy_applied = final_decision.get('policy_applied')
+            
+        return action, severity, summary, policy_applied
+
     def _on_paste_attempt(self):
         if self.ignore_next_paste:
             self.ignore_next_paste = False
@@ -271,57 +451,42 @@ class ClipboardMonitorAgent:
             except:
                 destination_app = "Unknown Destination"
             
+            # Policy evaluation applies to ANY copied item (text, image, file)
+            action, severity, summary, policy_applied = self._evaluate_current_payload(destination_app)
+            
             win32clipboard.OpenClipboard()
+            
+            if action == 'BLOCKED':
+                  self.logger.warning(f"🚫 PASTE BLOCKED!")
+                  self.logger.warning(f"   Reason: {summary}")
+                  self.logger.warning(f"   Severity: {severity:.2f}")
+                  self.logger.warning(f"   Destination: {destination_app}")
+                  
+                  win32clipboard.EmptyClipboard()
+                  win32clipboard.CloseClipboard()
+                  self.is_pasting = False
+                  
+                  threading.Thread(target=self._show_block_popup, args=(summary, severity), daemon=True).start()
+                  
+                  threading.Thread(
+                      target=self._send_to_django,
+                      args=(f"[BLOCKED PAYLOAD DUMP]", self.current_source_app, destination_app, severity, action, policy_applied),
+                      daemon=True
+                  ).start()
+                  return
+            
+            elif action == 'WARNED':
+                  self.logger.warning(f"⚠️ PASTE WARNING!")
+                  self.logger.warning(f"   Reason: {summary}")
+                  self.logger.warning(f"   Severity: {severity:.2f}")
+                  threading.Thread(target=self._show_warning_popup, args=(summary, severity), daemon=True).start()
+            
+            # If allowed or warned, check if we need to decrypt standard text
             if win32clipboard.IsClipboardFormatAvailable(win32clipboard.CF_UNICODETEXT):
                 clipboard_text=win32clipboard.GetClipboardData(win32clipboard.CF_UNICODETEXT)
-                
                 if clipboard_text.startswith("ENC:"):
                     plain_text=self._decrypt_data(clipboard_text)
                     self.last_decrypted_text = plain_text
-                    
-                    action = "ALLOWED"
-                    severity = 0.0
-                    summary = "No analysis available"
-                    
-                    if SECURITY_CALLBACK_AVAILABLE and self.current_detection_result:
-                        cached_findings = self.current_detection_result.get('findings', [])
-                        
-                        from security_callback import PolicyEngine
-                        policy = PolicyEngine()
-                        final_decision = policy.evaluate(
-                            cached_findings,
-                            self.current_source_app or "Unknown",
-                            destination_app
-                        )
-                        
-                        action = final_decision['action_status']
-                        severity = final_decision['severity_score']
-                        summary = final_decision['summary']
-                        policy_applied = final_decision.get('policy_applied') # updated
-                        
-                        if action == 'BLOCKED':
-                            self.logger.warning(f"🚫 PASTE BLOCKED!")
-                            self.logger.warning(f"   Reason: {summary}")
-                            self.logger.warning(f"   Severity: {severity:.2f}")
-                            self.logger.warning(f"   Destination: {destination_app}")
-                            
-                            win32clipboard.CloseClipboard()
-                            self.is_pasting = False
-                            
-                            threading.Thread(target=self._show_block_popup, args=(summary, severity), daemon=True).start()
-                            
-                            threading.Thread(
-                                target=self._send_to_django,
-                                args=(plain_text, self.current_source_app, destination_app, severity, action, policy_applied), # updated
-                                daemon=True
-                            ).start()
-                            return
-                        
-                        elif action == 'WARNED':
-                            self.logger.warning(f"⚠️ PASTE WARNING!")
-                            self.logger.warning(f"   Reason: {summary}")
-                            self.logger.warning(f"   Severity: {severity:.2f}")
-                            threading.Thread(target=self._show_warning_popup, args=(summary, severity), daemon=True).start()
                     
                     win32clipboard.EmptyClipboard()
                     win32clipboard.SetClipboardData(win32clipboard.CF_UNICODETEXT, plain_text)
@@ -332,7 +497,7 @@ class ClipboardMonitorAgent:
                     
                     threading.Thread(
                         target=self._send_to_django,
-                        args=(plain_text, self.current_source_app, destination_app, severity, action, policy_applied), # updated
+                        args=(plain_text, self.current_source_app, destination_app, severity, "ALLOWED", policy_applied),
                         daemon=True
                     ).start()
                     
@@ -361,8 +526,8 @@ class ClipboardMonitorAgent:
             else:
                 win32clipboard.CloseClipboard()
             
+            # For non-encrypted text, files (CF_HDROP), and images, we just let the OS handle it natively
             self.is_pasting = False
-            
             self.ignore_next_paste = True
             keyboard.send('ctrl+v')
 
@@ -374,45 +539,40 @@ class ClipboardMonitorAgent:
             self.is_pasting = False
             self.logger.error(f"Paste intercept failed: {e}")
     
-    def _show_block_popup(self, summary, severity):
-        """Show Windows popup for blocked paste"""
+    def _toast(self, headline: str, body: str):
+        """Fire a Windows toast notification (non-blocking). Falls back to MessageBox."""
         try:
-            import ctypes
-            MessageBox = ctypes.windll.user32.MessageBoxW
-            
-            title = "🚫 Clipboard DLP - Paste Blocked"
-            message = (
-                f"SENSITIVE DATA DETECTED!\n\n"
-                f"Reason: {summary}\n\n"
-                f"This paste has been blocked for security reasons.\n"
-                f"Contact IT security if you believe this is an error."
-            )
-            
-            MessageBox(None, message, title, 0x40010)
-            
-            self.logger.info("✅ Block popup shown to user")
+            if hasattr(self, 'toaster') and self.toaster:
+                t = Toast()
+                t.text_fields = [headline, body]
+                self.toaster.show_toast(t)
+            else:
+                import ctypes
+                ctypes.windll.user32.MessageBoxW(None, body, headline, 0x40010)
         except Exception as e:
-            self.logger.error(f"❌ Failed to show block popup: {e}")
+            self.logger.error(f"❌ Toast notification failed: {e}")
+
+    def _show_block_popup(self, summary, severity):
+        """Show a BLOCK toast — copy has been denied."""
+        headline = "Clipboard DLP — Paste Blocked"
+        body     = (
+            f"Sensitive data detected and blocked.\n"
+            f"{summary}\n"
+            f"Severity: {severity*100:.0f}%"
+        )
+        self._toast(headline, body)
+        self.logger.info("✅ Block notification shown")
 
     def _show_warning_popup(self, summary, severity):
-        """Show Windows popup for warning"""
-        try:
-            import ctypes
-            MessageBox = ctypes.windll.user32.MessageBoxW
-            
-            title = "⚠️ Clipboard DLP - Warning"
-            message = (
-                f"POTENTIALLY SENSITIVE DATA\n\n"
-                f"Reason: {summary}\n\n"
-                f"Please be careful when pasting this data.\n"
-                f"Paste will continue..."
-            )
-            
-            MessageBox(None, message, title, 0x40010)
-            
-            self.logger.info("✅ Warning popup shown to user")
-        except Exception as e:
-            self.logger.error(f"❌ Failed to show warning popup: {e}")
+        """Show a WARN toast — paste continues but user is alerted."""
+        headline = "Clipboard DLP — Warning"
+        body     = (
+            f"Potentially sensitive data pasted.\n"
+            f"{summary}\n"
+            f"Severity: {severity*100:.0f}%"
+        )
+        self._toast(headline, body)
+        self.logger.info("✅ Warning notification shown")
     
     def _send_to_django(self,copied_text,source_app,dest_app,severity_score=0.0,action_status="ALLOWED",policy_applied=None): # updated
         try:
@@ -508,10 +668,15 @@ if __name__ == "__main__":
         print("   • Security Callback: ✅ Loaded")
     else:
         print("   • Security Callback: ⚠️ Not found")
+    print(f"🖼️ Image OCR:")
+    print(f"   • Pillow:      {'✅ Available' if PIL_AVAILABLE else '❌ Not installed — pip install Pillow'}")
+    print(f"   • pytesseract: {'✅ Available' if TESSERACT_AVAILABLE else '❌ Not installed — pip install pytesseract'}")
+    print(f"   • Max image size: {IMAGE_MAX_BYTES // 1024 // 1024} MB / {IMAGE_MAX_PIXELS:,} px")
     print("📡 Django Server: http://127.0.0.1:8001")
     print("✅ LRU Cache: Max 1000 entries")
+    print(f"🔔 Notifications: {'✅ windows-toasts (native WinRT)' if TOAST_AVAILABLE else '⚠️ Fallback to MessageBox'}")
     print("💡 Press Ctrl+C to stop")
     print()
-    
+
     agent = ClipboardMonitorAgent()
     agent.start()

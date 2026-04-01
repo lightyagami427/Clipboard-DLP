@@ -168,16 +168,7 @@ def validate_source_code(text: str) -> bool:
     return score >= 6
 
 
-def validate_ssn(ssn: str) -> bool:
-    """US SSN: NNN-NN-NNNN. Rejects all-zeros and known-invalid patterns."""
-    clean = re.sub(r'[-\s]', '', ssn)
-    if len(clean) != 9 or not clean.isdigit():
-        return False
-    if clean[:3] in ('000', '666') or clean[:3].startswith('9'):
-        return False
-    if clean[3:5] == '00' or clean[5:] == '0000':
-        return False
-    return True
+
 
 
 def validate_iban(iban: str) -> bool:
@@ -415,21 +406,7 @@ def create_detection_rules() -> List[DetectionRule]:
             no_context_severity=0.55,
             requires_context=False,
         ),
-        DetectionRule(
-            name="US Social Security Number",
-            category="PII",
-            regex_pattern=re.compile(r'\b\d{3}[-\s]?\d{2}[-\s]?\d{4}\b'),
-            validator=validate_ssn,
-            context_keywords=['ssn','social security','tax id','taxpayer','sin'],
-            # base_severity=0.90: SSN validator + "ssn" keyword = high confidence. Not 1.0
-            # because SSN shares the 9-digit format ambiguously without strong checksums.
-            base_severity=0.90,
-            # no_context_severity=0.40: 9-digit numbers are extremely common. Without
-            # "ssn" or "social security" the false positive rate is too high.
-            # requires_context=True: never flag without keyword.
-            no_context_severity=0.40,
-            requires_context=True,
-        ),
+
 
         # ── Contact
         DetectionRule(

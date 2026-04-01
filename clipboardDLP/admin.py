@@ -242,9 +242,12 @@ class ClipboardLogAdmin(admin.ModelAdmin):
         if not obj.policy_applied:
             return mark_safe('<span style="color: #4a5568; font-size: 11px;">&#8212;</span>')
         return format_html(
-            '<span style="background: rgba(59,130,246,0.15); color: #60a5fa; '
+            '<span title="{}" style="background: rgba(59,130,246,0.15); color: #60a5fa; '
             'border: 1px solid rgba(59,130,246,0.3); padding: 3px 8px; '
-            'border-radius: 10px; font-size: 11px; font-weight: 600;">{}</span>',
+            'border-radius: 10px; font-size: 10px; font-weight: 600; '
+            'display: inline-block; max-width: 130px; overflow: hidden; '
+            'text-overflow: ellipsis; white-space: nowrap; vertical-align: middle;">{}</span>',
+            obj.policy_applied,
             obj.policy_applied
         )
     policy_applied_display.short_description = 'Policy Applied'

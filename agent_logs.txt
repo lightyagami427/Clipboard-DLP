@@ -15574,3 +15574,314 @@ if __name__ == "__main__":
 2026-04-01 13:13:23,900 - INFO -    Summary: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
 2026-04-01 13:13:23,900 - INFO -    Cache size: 2
 2026-04-01 13:13:23,921 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-01 17:54:48,824 - INFO - Clipboard Agent Initialized
+2026-04-01 17:54:48,825 - INFO - Key Generated - Secret Key is : <cryptography.fernet.Fernet object at 0x000002C0DF9B6850>
+2026-04-01 17:54:48,825 - INFO - \u2705 Using LRU Cache (max 1000 entries)
+2026-04-01 17:54:48,981 - INFO - Registered Windows Class
+2026-04-01 17:54:48,981 - INFO - Clipboard Monitoring Started
+2026-04-01 17:54:48,982 - INFO - Created Window - The hwnd id is 525866
+2026-04-01 17:55:18,171 - INFO - message received from os, Source App is Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 17:55:19,182 - INFO - message received from os, Source App is Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 17:55:22,967 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 17:55:23,228 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 17:55:25,978 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 18:06:49,189 - INFO - \U0001f6d1 Clipboard monitoring stopped
+2026-04-01 19:11:06,547 - INFO - Clipboard Agent Initialized
+2026-04-01 19:11:06,547 - INFO - Key Generated - Secret Key is : <cryptography.fernet.Fernet object at 0x000002C7BDA0A990>
+2026-04-01 19:11:06,547 - INFO - \u2705 Using LRU Cache (max 1000 entries)
+2026-04-01 19:11:06,707 - INFO - Registered Windows Class
+2026-04-01 19:11:06,707 - INFO - Clipboard Monitoring Started
+2026-04-01 19:11:06,707 - INFO - Created Window - The hwnd id is 2361764
+2026-04-01 19:11:53,720 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-01 19:11:53,721 - INFO - Copied From clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-01 19:11:53,721 - WARNING - \u26a0\ufe0f Pillow not installed – image OCR skipped (pip install Pillow)
+2026-04-01 19:11:53,722 - INFO - \U0001f5bc\ufe0f No text extracted from image — nothing to analyse
+2026-04-01 19:11:54,723 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-01 19:11:57,092 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 19:11:59,167 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 19:12:40,500 - INFO - \U0001f6d1 Clipboard monitoring stopped
+2026-04-01 19:16:09,865 - INFO - Clipboard Agent Initialized
+2026-04-01 19:16:09,865 - INFO - Key Generated - Secret Key is : <cryptography.fernet.Fernet object at 0x0000022CA2588690>
+2026-04-01 19:16:09,865 - INFO - \u2705 Using LRU Cache (max 1000 entries)
+2026-04-01 19:16:10,055 - INFO - Registered Windows Class
+2026-04-01 19:16:10,055 - INFO - Clipboard Monitoring Started
+2026-04-01 19:16:10,056 - INFO - Created Window - The hwnd id is 1509646
+2026-04-01 19:22:36,713 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-01 19:22:36,715 - INFO - encrypted text is ENC:gAAAAABpzSMkHj0lVFYtLpm20fujkqxG4pPgcfn0VrCOdD...
+2026-04-01 19:22:36,716 - INFO - Copied From clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-01 19:22:36,716 - INFO - \U0001f50d [TEXT] Running security analysis (28818 chars)...
+2026-04-01 19:22:36,746 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 19:22:36,746 - INFO -    Action:   BLOCKED
+2026-04-01 19:22:36,746 - INFO -    Severity: 1.00
+2026-04-01 19:22:36,746 - INFO -    Summary:  [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-01 19:22:36,746 - INFO -    Cache size: 1
+2026-04-01 19:22:36,767 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-01 19:22:44,749 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 19:22:44,749 - WARNING -    Reason: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-01 19:22:44,749 - WARNING -    Severity: 1.00
+2026-04-01 19:22:44,749 - WARNING -    Destination: ML model reliability for false positive reduction - Claude - Google Chrome
+2026-04-01 19:22:44,755 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 19:22:44,755 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 19:22:44,756 - INFO -    Hostname: SHINY
+2026-04-01 19:22:44,756 - INFO -    Source: clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-01 19:22:44,757 - INFO -    Destination: ML model reliability for false positive reduction - Claude - Google Chrome
+2026-04-01 19:22:44,757 - INFO -    Data length: 22 chars
+2026-04-01 19:22:44,757 - INFO -    Severity: 1.00
+2026-04-01 19:22:44,757 - INFO -    Action: BLOCKED
+2026-04-01 19:22:44,773 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 19:22:44,800 - INFO - message received from os, Source App is ML model reliability for false positive reduction - Claude - Google Chrome
+2026-04-01 19:22:44,813 - INFO - \u2705 Payload sent successfully
+2026-04-01 19:22:44,892 - INFO - \u2705 Block notification shown
+2026-04-01 19:24:25,782 - INFO - message received from os, Source App is Test Credit Card Account Numbers - Google Chrome
+2026-04-01 19:24:25,783 - INFO - encrypted text is ENC:gAAAAABpzSORihnU9dGnPW_HG5YvXzXhBKhNA0DfFuWWfR...
+2026-04-01 19:24:25,784 - INFO - Copied From Test Credit Card Account Numbers - Google Chrome
+2026-04-01 19:24:25,784 - INFO - \U0001f50d [TEXT] Running security analysis (57 chars)...
+2026-04-01 19:24:25,787 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 19:24:25,788 - INFO -    Action:   BLOCKED
+2026-04-01 19:24:25,788 - INFO -    Severity: 1.00
+2026-04-01 19:24:25,788 - INFO -    Summary:  [BLOCKED] Credit Card detected | Severity: 100% | Policy: Block Credit Cards to chat apps
+2026-04-01 19:24:25,788 - INFO -    Cache size: 2
+2026-04-01 19:24:25,836 - INFO - message received from os, Source App is Test Credit Card Account Numbers - Google Chrome
+2026-04-01 19:24:39,991 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 19:24:39,991 - WARNING -    Reason: [BLOCKED] Credit Card detected | Severity: 100% | Policy: Block Credit Cards to chat apps
+2026-04-01 19:24:39,991 - WARNING -    Severity: 1.00
+2026-04-01 19:24:39,991 - WARNING -    Destination: WhatsApp
+2026-04-01 19:24:39,993 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 19:24:39,993 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 19:24:39,993 - INFO -    Hostname: SHINY
+2026-04-01 19:24:39,993 - INFO -    Source: Test Credit Card Account Numbers - Google Chrome
+2026-04-01 19:24:39,993 - INFO -    Destination: WhatsApp
+2026-04-01 19:24:39,993 - INFO -    Data length: 22 chars
+2026-04-01 19:24:39,993 - INFO -    Severity: 1.00
+2026-04-01 19:24:39,994 - INFO -    Action: BLOCKED
+2026-04-01 19:24:39,996 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 19:24:40,010 - INFO - \u2705 Block notification shown
+2026-04-01 19:24:40,043 - INFO - \u2705 Payload sent successfully
+2026-04-01 19:24:40,044 - INFO - message received from os, Source App is WhatsApp
+2026-04-01 19:25:59,771 - INFO - message received from os, Source App is *my aadhar number is 4728 4373 9210 - Notepad
+2026-04-01 19:25:59,772 - INFO - encrypted text is ENC:gAAAAABpzSPv9OmYloHAN48HnSuV5_D8aPoJQPsaKjl1X5...
+2026-04-01 19:25:59,772 - INFO - Copied From *my aadhar number is 4728 4373 9210 - Notepad
+2026-04-01 19:25:59,773 - INFO - \U0001f50d [TEXT] Running security analysis (34 chars)...
+2026-04-01 19:25:59,776 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 19:25:59,776 - INFO -    Action:   BLOCKED
+2026-04-01 19:25:59,776 - INFO -    Severity: 1.00
+2026-04-01 19:25:59,776 - INFO -    Summary:  [BLOCKED] Aadhaar Card detected | Severity: 100% | Policy: Block Aadhar numbers
+2026-04-01 19:25:59,776 - INFO -    Cache size: 3
+2026-04-01 19:25:59,825 - INFO - message received from os, Source App is *my aadhar number is 4728 4373 9210 - Notepad
+2026-04-01 19:26:05,884 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 19:26:05,884 - WARNING -    Reason: [BLOCKED] Aadhaar Card detected | Severity: 100% | Policy: Block Aadhar numbers
+2026-04-01 19:26:05,884 - WARNING -    Severity: 1.00
+2026-04-01 19:26:05,884 - WARNING -    Destination: ML model reliability for false positive reduction - Claude - Google Chrome
+2026-04-01 19:26:05,885 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 19:26:05,885 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 19:26:05,886 - INFO -    Hostname: SHINY
+2026-04-01 19:26:05,886 - INFO -    Source: *my aadhar number is 4728 4373 9210 - Notepad
+2026-04-01 19:26:05,886 - INFO -    Destination: ML model reliability for false positive reduction - Claude - Google Chrome
+2026-04-01 19:26:05,886 - INFO -    Data length: 22 chars
+2026-04-01 19:26:05,886 - INFO -    Severity: 1.00
+2026-04-01 19:26:05,886 - INFO -    Action: BLOCKED
+2026-04-01 19:26:05,888 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 19:26:05,902 - INFO - \u2705 Block notification shown
+2026-04-01 19:26:05,919 - INFO - \u2705 Payload sent successfully
+2026-04-01 19:26:05,935 - INFO - message received from os, Source App is ML model reliability for false positive reduction - Claude - Google Chrome
+2026-04-01 19:26:12,433 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 19:26:12,433 - WARNING -    Reason: [BLOCKED] Aadhaar Card detected | Severity: 100% | Policy: Block Aadhar numbers
+2026-04-01 19:26:12,434 - WARNING -    Severity: 1.00
+2026-04-01 19:26:12,434 - WARNING -    Destination: WhatsApp
+2026-04-01 19:26:12,437 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 19:26:12,437 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 19:26:12,437 - INFO -    Hostname: SHINY
+2026-04-01 19:26:12,437 - INFO -    Source: ML model reliability for false positive reduction - Claude - Google Chrome
+2026-04-01 19:26:12,438 - INFO -    Destination: WhatsApp
+2026-04-01 19:26:12,438 - INFO -    Data length: 22 chars
+2026-04-01 19:26:12,438 - INFO -    Severity: 1.00
+2026-04-01 19:26:12,438 - INFO -    Action: BLOCKED
+2026-04-01 19:26:12,440 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 19:26:12,444 - INFO - \u2705 Block notification shown
+2026-04-01 19:26:12,462 - INFO - \u2705 Payload sent successfully
+2026-04-01 19:26:12,485 - INFO - message received from os, Source App is WhatsApp
+2026-04-01 19:26:21,523 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 19:26:21,523 - WARNING -    Reason: [BLOCKED] Aadhaar Card detected | Severity: 100% | Policy: Block Aadhar numbers
+2026-04-01 19:26:21,523 - WARNING -    Severity: 1.00
+2026-04-01 19:26:21,523 - WARNING -    Destination: Google Search - Google Chrome
+2026-04-01 19:26:21,525 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 19:26:21,525 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 19:26:21,526 - INFO -    Hostname: SHINY
+2026-04-01 19:26:21,526 - INFO -    Source: WhatsApp
+2026-04-01 19:26:21,526 - INFO -    Destination: Google Search - Google Chrome
+2026-04-01 19:26:21,526 - INFO -    Data length: 22 chars
+2026-04-01 19:26:21,526 - INFO -    Severity: 1.00
+2026-04-01 19:26:21,526 - INFO -    Action: BLOCKED
+2026-04-01 19:26:21,529 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 19:26:21,539 - INFO - \u2705 Block notification shown
+2026-04-01 19:26:21,549 - INFO - \u2705 Payload sent successfully
+2026-04-01 19:26:21,574 - INFO - message received from os, Source App is Google Search - Google Chrome
+2026-04-01 19:27:37,411 - INFO - message received from os, Source App is *my aadhar number is 4728 4373 9210 - Notepad
+2026-04-01 19:27:37,412 - INFO - encrypted text is ENC:gAAAAABpzSRRshCAOsNJXXJRRBloJvZkqjh1SpPKh8Tpjz...
+2026-04-01 19:27:37,464 - INFO - message received from os, Source App is *my aadhar number is 4728 4373 9210 - Notepad
+2026-04-01 19:27:44,980 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 19:27:44,981 - WARNING -    Reason: [BLOCKED] Aadhaar Card detected | Severity: 100% | Policy: Block Aadhar numbers
+2026-04-01 19:27:44,981 - WARNING -    Severity: 1.00
+2026-04-01 19:27:44,981 - WARNING -    Destination: WhatsApp
+2026-04-01 19:27:44,982 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 19:27:44,982 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 19:27:44,982 - INFO -    Hostname: SHINY
+2026-04-01 19:27:44,983 - INFO -    Source: *my aadhar number is 4728 4373 9210 - Notepad
+2026-04-01 19:27:44,983 - INFO -    Destination: WhatsApp
+2026-04-01 19:27:44,983 - INFO -    Data length: 22 chars
+2026-04-01 19:27:44,983 - INFO -    Severity: 1.00
+2026-04-01 19:27:44,983 - INFO -    Action: BLOCKED
+2026-04-01 19:27:44,984 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 19:27:44,995 - INFO - \u2705 Block notification shown
+2026-04-01 19:27:45,007 - INFO - \u2705 Payload sent successfully
+2026-04-01 19:27:45,032 - INFO - message received from os, Source App is WhatsApp
+2026-04-01 19:27:50,312 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 19:27:50,313 - WARNING -    Reason: [BLOCKED] Aadhaar Card detected | Severity: 100% | Policy: Block Aadhar numbers
+2026-04-01 19:27:50,313 - WARNING -    Severity: 1.00
+2026-04-01 19:27:50,313 - WARNING -    Destination: ML model reliability for false positive reduction - Claude - Google Chrome
+2026-04-01 19:27:50,314 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 19:27:50,315 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 19:27:50,315 - INFO -    Hostname: SHINY
+2026-04-01 19:27:50,315 - INFO -    Source: WhatsApp
+2026-04-01 19:27:50,315 - INFO -    Destination: ML model reliability for false positive reduction - Claude - Google Chrome
+2026-04-01 19:27:50,315 - INFO -    Data length: 22 chars
+2026-04-01 19:27:50,315 - INFO -    Severity: 1.00
+2026-04-01 19:27:50,315 - INFO -    Action: BLOCKED
+2026-04-01 19:27:50,317 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 19:27:50,326 - INFO - \u2705 Block notification shown
+2026-04-01 19:27:50,347 - INFO - \u2705 Payload sent successfully
+2026-04-01 19:27:50,364 - INFO - message received from os, Source App is ML model reliability for false positive reduction - Claude - Google Chrome
+2026-04-01 19:28:23,069 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 19:28:23,070 - WARNING -    Reason: [BLOCKED] Aadhaar Card detected | Severity: 100% | Policy: Block SSN to AI
+2026-04-01 19:28:23,070 - WARNING -    Severity: 1.00
+2026-04-01 19:28:23,070 - WARNING -    Destination: ChatGPT - Google Chrome
+2026-04-01 19:28:23,071 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 19:28:23,071 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 19:28:23,071 - INFO -    Hostname: SHINY
+2026-04-01 19:28:23,072 - INFO -    Source: ML model reliability for false positive reduction - Claude - Google Chrome
+2026-04-01 19:28:23,072 - INFO -    Destination: ChatGPT - Google Chrome
+2026-04-01 19:28:23,072 - INFO -    Data length: 22 chars
+2026-04-01 19:28:23,072 - INFO -    Severity: 1.00
+2026-04-01 19:28:23,072 - INFO -    Action: BLOCKED
+2026-04-01 19:28:23,074 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 19:28:23,082 - INFO - \u2705 Block notification shown
+2026-04-01 19:28:23,121 - INFO - message received from os, Source App is ChatGPT - Google Chrome
+2026-04-01 19:28:23,121 - INFO - \u2705 Payload sent successfully
+2026-04-01 19:28:35,340 - INFO - message received from os, Source App is *my aadhar number is 4728 4373 9210 - Notepad
+2026-04-01 19:28:35,341 - INFO - encrypted text is ENC:gAAAAABpzSSLlFe_Vv3DbhVwQ1eMbgMimJfxw-5v1VyUD4...
+2026-04-01 19:28:35,392 - INFO - message received from os, Source App is *my aadhar number is 4728 4373 9210 - Notepad
+2026-04-01 19:28:39,447 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 19:28:39,447 - WARNING -    Reason: [BLOCKED] Aadhaar Card detected | Severity: 100% | Policy: Block SSN to AI
+2026-04-01 19:28:39,447 - WARNING -    Severity: 1.00
+2026-04-01 19:28:39,447 - WARNING -    Destination: ChatGPT - Google Chrome
+2026-04-01 19:28:39,450 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 19:28:39,450 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 19:28:39,450 - INFO -    Hostname: SHINY
+2026-04-01 19:28:39,450 - INFO -    Source: *my aadhar number is 4728 4373 9210 - Notepad
+2026-04-01 19:28:39,450 - INFO -    Destination: ChatGPT - Google Chrome
+2026-04-01 19:28:39,451 - INFO -    Data length: 22 chars
+2026-04-01 19:28:39,451 - INFO -    Severity: 1.00
+2026-04-01 19:28:39,451 - INFO -    Action: BLOCKED
+2026-04-01 19:28:39,453 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 19:28:39,463 - INFO - \u2705 Block notification shown
+2026-04-01 19:28:39,482 - INFO - \u2705 Payload sent successfully
+2026-04-01 19:28:39,498 - INFO - message received from os, Source App is ChatGPT - Google Chrome
+2026-04-01 19:28:45,318 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 19:28:45,318 - WARNING -    Reason: [BLOCKED] Aadhaar Card detected | Severity: 100% | Policy: Block SSN to AI
+2026-04-01 19:28:45,318 - WARNING -    Severity: 1.00
+2026-04-01 19:28:45,318 - WARNING -    Destination: *my aadhar number is 4728 4373 9210 - Notepad
+2026-04-01 19:28:45,319 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 19:28:45,320 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 19:28:45,320 - INFO -    Hostname: SHINY
+2026-04-01 19:28:45,320 - INFO -    Source: ChatGPT - Google Chrome
+2026-04-01 19:28:45,320 - INFO -    Destination: *my aadhar number is 4728 4373 9210 - Notepad
+2026-04-01 19:28:45,320 - INFO -    Data length: 22 chars
+2026-04-01 19:28:45,320 - INFO -    Severity: 1.00
+2026-04-01 19:28:45,321 - INFO -    Action: BLOCKED
+2026-04-01 19:28:45,322 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 19:28:45,332 - INFO - \u2705 Block notification shown
+2026-04-01 19:28:45,349 - INFO - \u2705 Payload sent successfully
+2026-04-01 19:28:45,369 - INFO - message received from os, Source App is *my aadhar number is 4728 4373 9210 - Notepad
+2026-04-01 19:29:07,758 - INFO - message received from os, Source App is *my aadhar number is 472843739210 - Notepad
+2026-04-01 19:29:07,758 - INFO - encrypted text is ENC:gAAAAABpzSSrGeGqqum66AjCcG1rf522AK4XqZNOBtIlrM...
+2026-04-01 19:29:07,759 - INFO - Copied From *my aadhar number is 472843739210 - Notepad
+2026-04-01 19:29:07,759 - INFO - \U0001f50d [TEXT] Running security analysis (34 chars)...
+2026-04-01 19:29:07,762 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 19:29:07,762 - INFO -    Action:   BLOCKED
+2026-04-01 19:29:07,763 - INFO -    Severity: 1.00
+2026-04-01 19:29:07,763 - INFO -    Summary:  [BLOCKED] Aadhaar Card detected | Severity: 100% | Policy: Block Aadhar numbers
+2026-04-01 19:29:07,763 - INFO -    Cache size: 4
+2026-04-01 19:29:07,811 - INFO - message received from os, Source App is *my aadhar number is 472843739210 - Notepad
+2026-04-01 19:29:11,530 - INFO - Decrypted text ready for paste
+2026-04-01 19:29:11,530 - INFO - Destination: *my aadhar number is 472843739210 - Notepad
+2026-04-01 19:29:11,531 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 19:29:11,531 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 19:29:11,531 - INFO -    Hostname: SHINY
+2026-04-01 19:29:11,531 - INFO -    Source: *my aadhar number is 472843739210 - Notepad
+2026-04-01 19:29:11,531 - INFO -    Destination: *my aadhar number is 472843739210 - Notepad
+2026-04-01 19:29:11,531 - INFO -    Data length: 34 chars
+2026-04-01 19:29:11,532 - INFO -    Severity: 0.49
+2026-04-01 19:29:11,532 - INFO -    Action: ALLOWED
+2026-04-01 19:29:11,534 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 19:29:11,575 - INFO - \u2705 Payload sent successfully
+2026-04-01 19:29:12,039 - INFO - \u2705 Encrypted clipboard restored
+2026-04-01 19:29:16,844 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 19:29:16,844 - WARNING -    Reason: [BLOCKED] Aadhaar Card detected | Severity: 100% | Policy: Block SSN to AI
+2026-04-01 19:29:16,844 - WARNING -    Severity: 1.00
+2026-04-01 19:29:16,844 - WARNING -    Destination: ChatGPT - Google Chrome
+2026-04-01 19:29:16,846 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 19:29:16,846 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 19:29:16,846 - INFO -    Hostname: SHINY
+2026-04-01 19:29:16,846 - INFO -    Source: *my aadhar number is 472843739210 - Notepad
+2026-04-01 19:29:16,846 - INFO -    Destination: ChatGPT - Google Chrome
+2026-04-01 19:29:16,847 - INFO -    Data length: 22 chars
+2026-04-01 19:29:16,847 - INFO -    Severity: 1.00
+2026-04-01 19:29:16,847 - INFO -    Action: BLOCKED
+2026-04-01 19:29:16,848 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 19:29:16,862 - INFO - \u2705 Block notification shown
+2026-04-01 19:29:16,892 - INFO - \u2705 Payload sent successfully
+2026-04-01 19:29:16,895 - INFO - message received from os, Source App is ChatGPT - Google Chrome
+2026-04-01 19:29:25,471 - INFO - message received from os, Source App is *my aadhar number is 472843739210 - Notepad
+2026-04-01 19:29:25,472 - INFO - encrypted text is ENC:gAAAAABpzSS9S6xPn3we_DS7KY3eh7PQ7KilUuUPkhazkg...
+2026-04-01 19:29:25,524 - INFO - message received from os, Source App is *my aadhar number is 472843739210 - Notepad
+2026-04-01 19:31:02,193 - INFO - message received from os, Source App is Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 19:31:02,193 - INFO - Copied From Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 19:31:03,141 - INFO - message received from os, Source App is Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 19:31:03,335 - INFO - \U0001f5bc\ufe0f Image: 2560×1368 px, ~455 KB — running OCR...
+2026-04-01 19:31:13,613 - ERROR - \U0001f5bc\ufe0f OCR timed out: Tesseract process timeout
+2026-04-01 19:31:13,614 - INFO - \U0001f5bc\ufe0f No text extracted from image — nothing to analyse
+2026-04-01 19:31:20,630 - INFO - message received from os, Source App is Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 19:31:21,590 - INFO - message received from os, Source App is Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 19:31:24,861 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 19:31:24,954 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 19:31:27,046 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 19:31:35,690 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 19:31:35,690 - WARNING -    Reason: [BLOCKED] Aadhaar Card detected | Severity: 100% | Policy: Block Aadhar numbers
+2026-04-01 19:31:35,690 - WARNING -    Severity: 1.00
+2026-04-01 19:31:35,691 - WARNING -    Destination: Manager
+2026-04-01 19:31:35,693 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 19:31:35,694 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 19:31:35,694 - INFO -    Hostname: SHINY
+2026-04-01 19:31:35,694 - INFO -    Source: Snipping Tool
+2026-04-01 19:31:35,694 - INFO -    Destination: Manager
+2026-04-01 19:31:35,694 - INFO -    Data length: 22 chars
+2026-04-01 19:31:35,695 - INFO -    Severity: 1.00
+2026-04-01 19:31:35,695 - INFO -    Action: BLOCKED
+2026-04-01 19:31:35,696 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 19:31:35,710 - INFO - \u2705 Block notification shown
+2026-04-01 19:31:35,721 - INFO - \u2705 Payload sent successfully
+2026-04-01 19:31:35,743 - INFO - message received from os, Source App is Manager
+2026-04-01 19:31:49,462 - INFO - \U0001f6d1 Clipboard monitoring stopped
