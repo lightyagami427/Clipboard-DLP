@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clipboard DLP | Zero-Trust Security</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0c15 0%, #111827 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            position: relative;
+        }
+        /* Subtle animated grid overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #f1f5f9;
+        }
+        .logo i {
+            color: #3b82f6;
+            margin-right: 8px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #94a3b8;
+            margin-left: 24px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .nav-links a:hover {
+            background: #3b82f6;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .nav-links a.active {
+            background: #3b82f6;
+            color: white;
+        }
+        .hero {
+            max-width: 1000px;
+            margin: 60px auto;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e2e8f0, #3b82f6);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            animation: shimmer 4s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        .tagline {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.5;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+        .stat-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 24px 32px;
+            text-align: center;
+            min-width: 160px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.2);
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #3b82f6;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+        .info-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 24px;
+            margin: 40px auto;
+            max-width: 800px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+        .info-panel:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.2);
+        }
+        .info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .live-badge {
+            background: rgba(16, 185, 129, 0.2);
+            color: #4ade80;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .feature-item {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            padding: 10px 12px;
+            font-size: 0.85rem;
+            text-align: center;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            transition: all 0.2s ease;
+        }
+        .feature-item:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+            background: rgba(59, 130, 246, 0.1);
+        }
+        .feature-item i {
+            color: #3b82f6;
+            margin-right: 6px;
+        }
+        .security-badge {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 10px 16px;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            transition: all 0.2s;
+        }
+        .security-badge:hover {
+            border-color: #3b82f6;
+        }
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: #64748b;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        @media (max-width: 640px) {
+            nav { flex-direction: column; gap: 15px; padding: 16px; }
+            .hero { margin: 40px auto; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <i class="fas fa-shield-haltered"></i> Clipboard DLP
+        </div>
+        <div class="nav-links">
+            <a href="/" class="active">Home</a>
+            <a href="/admin/">Admin</a>
+            <a href="/analytics/">Analytics</a>
+            <!-- #updated: Policies link removed - manage via Admin panel -->
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Zero-Trust Clipboard Sentinel</h1>
+        <p class="tagline">
+            Real‑time data loss prevention with hybrid encryption, digital signatures, and policy enforcement across 15+ sensitive data categories.
+        </p>
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Threats Blocked</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Encrypted Ops</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">Active</div>
+                <div class="stat-label">Agent Status</div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <div class="info-header">
+                <span><i class="fas fa-shield-alt"></i> Security Architecture</span>
+                <span class="live-badge"><i class="fas fa-circle" style="font-size: 0.5rem;"></i> Active</span>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-item"><i class="fas fa-credit-card"></i> Credit Card</div>
+                <div class="feature-item"><i class="fas fa-id-card"></i> PAN / Aadhaar</div>
+                <div class="feature-item"><i class="fas fa-cloud"></i> AWS Keys</div>
+                <div class="feature-item"><i class="fas fa-database"></i> DB Strings</div>
+                <div class="feature-item"><i class="fas fa-lock"></i> Passwords</div>
+                <div class="feature-item"><i class="fas fa-envelope"></i> Emails</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px;">
+                <span class="security-badge"><i class="fas fa-key"></i> Hybrid RSA-2048 + Fernet</span>
+                <span><i class="fas fa-chart-line"></i> Risk posture: LOW</span>
+            </div>
+            <div style="margin-top: 16px; font-size: 0.75rem; color: #94a3b8; text-align: center;">
+                <i class="fas fa-info-circle"></i> Clipboard data encrypted in transit and at rest.
+            </div>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-shield-haltered"></i> Clipboard DLP • Zero Trust Architecture
+    </footer>
+</body>
+</html>

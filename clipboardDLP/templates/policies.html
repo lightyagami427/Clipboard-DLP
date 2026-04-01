@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy Manager | Clipboard DLP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0c15 0%, #111827 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            position: relative;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* NAV */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        .logo { font-weight: 800; font-size: 1.5rem; color: #f1f5f9; }
+        .logo i { color: #3b82f6; margin-right: 8px; }
+        .nav-links a {
+            text-decoration: none;
+            color: #94a3b8;
+            margin-left: 24px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .nav-links a:hover { background: #3b82f6; color: white; transform: translateY(-2px); }
+        .nav-links a.active { background: #3b82f6; color: white; }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e2e8f0, #3b82f6);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 4s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* STATS STRIP */
+        .stats-strip {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .mini-stat {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 16px;
+            padding: 16px 24px;
+            flex: 1;
+            min-width: 140px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .mini-stat:hover {
+            transform: translateY(-3px);
+            border-color: #3b82f6;
+            box-shadow: 0 8px 20px -5px rgba(59, 130, 246, 0.2);
+        }
+        .mini-stat .number { font-size: 1.8rem; font-weight: 800; color: #3b82f6; }
+        .mini-stat .label { font-size: 0.75rem; color: #94a3b8; margin-top: 4px; text-transform: uppercase; }
+        .mini-stat.block .number { color: #ef4444; }
+        .mini-stat.warn .number { color: #f59e0b; }
+        .mini-stat.active .number { color: #22c55e; }
+
+        /* CREATE BUTTON */
+        .btn-create {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        .btn-create:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px -5px rgba(59, 130, 246, 0.5);
+        }
+
+        /* FORM PANEL */
+        .form-panel {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            border-radius: 24px;
+            padding: 0;
+            margin-bottom: 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease, margin 0.5s ease;
+        }
+        .form-panel.open {
+            max-height: 1200px;
+            padding: 32px;
+            margin-bottom: 30px;
+        }
+        .form-panel h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 10px;
+            padding: 10px 14px;
+            color: #e2e8f0;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+        .form-group textarea { resize: vertical; min-height: 60px; }
+        .form-group select option { background: #1e293b; color: #e2e8f0; }
+        .form-group .hint {
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 20px -5px rgba(34, 197, 94, 0.5); }
+        .btn-cancel {
+            background: rgba(100, 116, 139, 0.3);
+            color: #94a3b8;
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .btn-cancel:hover { background: rgba(100, 116, 139, 0.5); color: #e2e8f0; }
+
+        /* POLICIES TABLE */
+        .table-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .table-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+        table { width: 100%; border-collapse: collapse; }
+        thead th {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+        }
+        tbody tr {
+            border-bottom: 1px solid rgba(59, 130, 246, 0.08);
+            transition: background 0.2s;
+        }
+        tbody tr:hover { background: rgba(59, 130, 246, 0.05); }
+        tbody tr:last-child { border-bottom: none; }
+        tbody td {
+            padding: 14px 18px;
+            font-size: 0.88rem;
+            vertical-align: middle;
+        }
+        .policy-name {
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+        .policy-desc {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 3px;
+            max-width: 250px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* BADGES */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge-block { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .badge-warn { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .badge-allow { background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.3); }
+        .badge-cat {
+            background: rgba(139, 92, 246, 0.15);
+            color: #a78bfa;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            font-size: 0.65rem;
+        }
+
+        /* TOGGLE SWITCH */
+        .toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            cursor: pointer;
+        }
+        .toggle input { display: none; }
+        .toggle .slider {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(100, 116, 139, 0.4);
+            border-radius: 24px;
+            transition: all 0.3s ease;
+        }
+        .toggle .slider::before {
+            content: '';
+            position: absolute;
+            width: 18px; height: 18px;
+            left: 3px; top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .toggle input:checked + .slider { background: #22c55e; }
+        .toggle input:checked + .slider::before { transform: translateX(20px); }
+
+        /* ACTION BUTTONS */
+        .btn-delete {
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .btn-delete:hover { color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+
+        /* SEVERITY BAR */
+        .severity-bar {
+            width: 60px;
+            height: 6px;
+            background: rgba(100, 116, 139, 0.3);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .severity-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+        .empty-state i { font-size: 3rem; margin-bottom: 16px; color: #334155; }
+        .empty-state h3 { color: #94a3b8; margin-bottom: 8px; }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            border-radius: 14px;
+            padding: 14px 22px;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.success { border-color: rgba(34, 197, 94, 0.5); }
+        .toast.error { border-color: rgba(239, 68, 68, 0.5); }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: #64748b;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 15px; padding: 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .table-card { overflow-x: auto; }
+            .page-header { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <i class="fas fa-shield-alt"></i> Clipboard DLP
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/admin/">Admin</a>
+            <a href="/analytics/">Analytics</a>
+            <a href="/policies/" class="active">Policies</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="page-header">
+            <h1><i class="fas fa-gavel"></i> Policy Manager</h1>
+            <button class="btn-create" id="btnCreate" onclick="toggleForm()">
+                <i class="fas fa-plus"></i> Create Policy
+            </button>
+        </div>
+
+        <!-- Stats Strip -->
+        <div class="stats-strip">
+            <div class="mini-stat">
+                <div class="number" id="totalCount">{{ policies|length }}</div>
+                <div class="label">Total Policies</div>
+            </div>
+            <div class="mini-stat active">
+                <div class="number" id="activeCount">0</div>
+                <div class="label">Active</div>
+            </div>
+            <div class="mini-stat block">
+                <div class="number" id="blockCount">0</div>
+                <div class="label">Block Rules</div>
+            </div>
+            <div class="mini-stat warn">
+                <div class="number" id="warnCount">0</div>
+                <div class="label">Warn Rules</div>
+            </div>
+        </div>
+
+        <!-- Create Policy Form -->
+        <div class="form-panel" id="formPanel">
+            <h2><i class="fas fa-plus-circle"></i> Create New Policy</h2>
+            <form id="policyForm" class="form-grid" onsubmit="return submitPolicy(event)">
+                <div class="form-group">
+                    <label for="policyName">Policy Name *</label>
+                    <input type="text" id="policyName" name="name" placeholder="e.g., Block Credit Cards to WhatsApp" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="policyCategory">Category</label>
+                    <select id="policyCategory" name="category">
+                        {% for val, label in category_choices %}
+                        <option value="{{ val }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="policyDesc">Description</label>
+                    <textarea id="policyDesc" name="description" placeholder="Describe what this policy does..." rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="policyAction">Action</label>
+                    <select id="policyAction" name="action">
+                        {% for val, label in action_choices %}
+                        <option value="{{ val }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="policySeverity">Min Severity (0.0 - 1.0)</label>
+                    <input type="number" id="policySeverity" name="min_severity" value="0.5" min="0" max="1" step="0.05">
+                </div>
+
+                <div class="form-group">
+                    <label for="policyDest">Blocked Destinations</label>
+                    <input type="text" id="policyDest" name="blocked_destinations" placeholder="whatsapp, telegram, chatgpt">
+                    <span class="hint">Comma-separated app name patterns</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="policySrc">Allowed Sources</label>
+                    <input type="text" id="policySrc" name="allowed_sources" placeholder="keepass, 1password">
+                    <span class="hint">Comma-separated trusted source patterns</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="policyPriority">Priority</label>
+                    <input type="number" id="policyPriority" name="priority" value="10" min="1" max="100">
+                    <span class="hint">Higher = evaluated first</span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="toggleForm()">Cancel</button>
+                    <button type="submit" class="btn-submit"><i class="fas fa-check"></i> Create Policy</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Policies Table -->
+        <div class="table-card">
+            {% if policies %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Policy</th>
+                        <th>Category</th>
+                        <th>Action</th>
+                        <th>Destinations</th>
+                        <th>Severity</th>
+                        <th>Priority</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="policiesBody">
+                    {% for policy in policies %}
+                    <tr id="policy-row-{{ policy.id }}">
+                        <td>
+                            <label class="toggle">
+                                <input type="checkbox" {% if policy.is_enabled %}checked{% endif %}
+                                       onchange="togglePolicy({{ policy.id }})">
+                                <span class="slider"></span>
+                            </label>
+                        </td>
+                        <td>
+                            <div class="policy-name">{{ policy.name }}</div>
+                            {% if policy.description %}
+                            <div class="policy-desc" title="{{ policy.description }}">{{ policy.description }}</div>
+                            {% endif %}
+                        </td>
+                        <td><span class="badge badge-cat">{{ policy.get_category_display }}</span></td>
+                        <td>
+                            <span class="badge {% if policy.action == 'BLOCK' %}badge-block{% elif policy.action == 'WARN' %}badge-warn{% else %}badge-allow{% endif %}">
+                                {{ policy.get_action_display }}
+                            </span>
+                        </td>
+                        <td style="font-size: 0.8rem; color: #94a3b8; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ policy.blocked_destinations }}">
+                            {{ policy.blocked_destinations|default:"All" }}
+                        </td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div class="severity-bar">
+                                    <div class="severity-fill" style="width: {{ policy.min_severity|floatformat:0 }}%;
+                                        background: {% if policy.min_severity >= 0.8 %}#ef4444{% elif policy.min_severity >= 0.5 %}#f59e0b{% else %}#22c55e{% endif %};"></div>
+                                </div>
+                                <span style="font-size: 0.8rem; color: #94a3b8;">{{ policy.min_severity }}</span>
+                            </div>
+                        </td>
+                        <td style="font-weight: 600; color: #94a3b8;">{{ policy.priority }}</td>
+                        <td>
+                            <button class="btn-delete" onclick="deletePolicy({{ policy.id }}, '{{ policy.name }}')" title="Delete policy">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-shield-alt"></i>
+                <h3>No Policies Yet</h3>
+                <p>Click "Create Policy" to add your first DLP rule.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-shield-alt"></i> Real-time DLP policy enforcement
+    </footer>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Count stats
+        (function() {
+            const rows = document.querySelectorAll('#policiesBody tr');
+            let active = 0, block = 0, warn = 0;
+            rows.forEach(row => {
+                const checkbox = row.querySelector('.toggle input');
+                if (checkbox && checkbox.checked) active++;
+                const actionBadge = row.querySelector('.badge-block, .badge-warn, .badge-allow');
+                if (actionBadge) {
+                    if (actionBadge.classList.contains('badge-block')) block++;
+                    else if (actionBadge.classList.contains('badge-warn')) warn++;
+                }
+            });
+            document.getElementById('activeCount').textContent = active;
+            document.getElementById('blockCount').textContent = block;
+            document.getElementById('warnCount').textContent = warn;
+        })();
+
+        function toggleForm() {
+            const panel = document.getElementById('formPanel');
+            panel.classList.toggle('open');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.className = 'toast ' + type;
+            toast.innerHTML = (type === 'success' ? '<i class="fas fa-check-circle" style="color:#22c55e"></i>' : '<i class="fas fa-exclamation-circle" style="color:#ef4444"></i>') + message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function submitPolicy(e) {
+            e.preventDefault();
+            const form = document.getElementById('policyForm');
+            const formData = new FormData(form);
+
+            fetch('/policies/create/', {
+                method: 'POST',
+                body: formData,
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showToast(data.message, 'success');
+                    setTimeout(() => location.reload(), 800);
+                } else {
+                    showToast(data.error || 'Failed to create policy', 'error');
+                }
+            })
+            .catch(err => showToast('Network error', 'error'));
+        }
+
+        function togglePolicy(id) {
+            fetch('/policies/' + id + '/toggle/', {
+                method: 'POST',
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showToast(data.message, 'success');
+                    setTimeout(() => location.reload(), 500);
+                } else {
+                    showToast(data.error || 'Failed to toggle policy', 'error');
+                }
+            })
+            .catch(err => showToast('Network error', 'error'));
+        }
+
+        function deletePolicy(id, name) {
+            if (!confirm('Delete policy "' + name + '"?')) return;
+
+            fetch('/policies/' + id + '/delete/', {
+                method: 'POST',
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showToast(data.message, 'success');
+                    const row = document.getElementById('policy-row-' + id);
+                    if (row) {
+                        row.style.transition = 'opacity 0.3s, transform 0.3s';
+                        row.style.opacity = '0';
+                        row.style.transform = 'translateX(30px)';
+                        setTimeout(() => {
+                            row.remove();
+                            const total = document.querySelectorAll('#policiesBody tr').length;
+                            document.getElementById('totalCount').textContent = total;
+                        }, 300);
+                    }
+                } else {
+                    showToast(data.error || 'Failed to delete policy', 'error');
+                }
+            })
+            .catch(err => showToast('Network error', 'error'));
+        }
+    </script>
+</body>
+</html>
