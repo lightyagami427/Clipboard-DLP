@@ -15885,3 +15885,1250 @@ if __name__ == "__main__":
 2026-04-01 19:31:35,721 - INFO - \u2705 Payload sent successfully
 2026-04-01 19:31:35,743 - INFO - message received from os, Source App is Manager
 2026-04-01 19:31:49,462 - INFO - \U0001f6d1 Clipboard monitoring stopped
+2026-04-01 21:16:41,545 - INFO - Clipboard Agent Initialized
+2026-04-01 21:16:41,545 - INFO - Key Generated - Secret Key is : <cryptography.fernet.Fernet object at 0x0000012B388F91D0>
+2026-04-01 21:16:41,545 - INFO - \u2705 Using LRU Cache (max 1000 entries)
+2026-04-01 21:16:41,771 - INFO - Registered Windows Class
+2026-04-01 21:16:41,771 - INFO - Clipboard Monitoring Started
+2026-04-01 21:16:41,772 - INFO - Created Window - The hwnd id is 1968260
+2026-04-01 22:50:10,054 - INFO - Clipboard Agent Initialized
+2026-04-01 22:50:10,055 - INFO - Key Generated - Secret Key is : <cryptography.fernet.Fernet object at 0x0000012B1DE0D1D0>
+2026-04-01 22:50:10,055 - INFO - \u2705 Using LRU Cache (max 1000 entries)
+2026-04-01 22:50:10,239 - INFO - Clipboard Monitoring Started
+2026-04-01 22:50:10,239 - INFO - Registered Windows Class
+2026-04-01 22:50:10,240 - INFO - Created Window - The hwnd id is 854152
+2026-04-01 22:51:56,342 - INFO - message received from os, Source App is security_callback.py - mynewproject - Visual Studio Code
+2026-04-01 22:51:56,344 - INFO - encrypted text is ENC:gAAAAABpzVQ04A0j1O664aHUk-jSSD4MdTDNgJqnFSNjHP...
+2026-04-01 22:51:56,345 - INFO - Copied From security_callback.py - mynewproject - Visual Studio Code
+2026-04-01 22:51:56,346 - INFO - \U0001f50d [TEXT] Running security analysis (33176 chars)...
+2026-04-01 22:51:56,390 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 22:51:56,390 - INFO -    Action:   BLOCKED
+2026-04-01 22:51:56,390 - INFO -    Severity: 1.00
+2026-04-01 22:51:56,390 - INFO -    Summary:  [BLOCKED] Multiple patterns: Source Code, Database Connection String, Database Connection String | Severity: 100% | Policy: Block Source Code
+2026-04-01 22:51:56,390 - INFO -    Cache size: 1
+2026-04-01 22:51:56,397 - INFO - message received from os, Source App is security_callback.py - mynewproject - Visual Studio Code
+2026-04-01 22:52:27,730 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 22:52:27,730 - WARNING -    Reason: [BLOCKED] Multiple patterns: Source Code, Database Connection String, Database Connection String | Severity: 100% | Policy: Block Source Code
+2026-04-01 22:52:27,731 - WARNING -    Severity: 1.00
+2026-04-01 22:52:27,731 - WARNING -    Destination: Two Sum - LeetCode - Google Chrome
+2026-04-01 22:52:27,738 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 22:52:27,740 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 22:52:27,741 - INFO -    Hostname: SHINY
+2026-04-01 22:52:27,741 - INFO -    Source: security_callback.py - mynewproject - Visual Studio Code
+2026-04-01 22:52:27,741 - INFO -    Destination: Two Sum - LeetCode - Google Chrome
+2026-04-01 22:52:27,741 - INFO -    Data length: 22 chars
+2026-04-01 22:52:27,742 - INFO -    Severity: 1.00
+2026-04-01 22:52:27,743 - INFO -    Action: BLOCKED
+2026-04-01 22:52:27,755 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 22:52:27,782 - INFO - message received from os, Source App is Two Sum - LeetCode - Google Chrome
+2026-04-01 22:52:27,796 - INFO - \u2705 Payload sent successfully
+2026-04-01 22:52:27,799 - INFO - \u2705 Block notification shown
+2026-04-01 22:53:05,916 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 22:53:05,916 - WARNING -    Reason: [BLOCKED] Multiple patterns: Source Code, Database Connection String, Database Connection String | Severity: 100% | Policy: Block Source Code
+2026-04-01 22:53:05,916 - WARNING -    Severity: 1.00
+2026-04-01 22:53:05,917 - WARNING -    Destination: ChatGPT - Google Chrome
+2026-04-01 22:53:05,919 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 22:53:05,919 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 22:53:05,919 - INFO -    Hostname: SHINY
+2026-04-01 22:53:05,920 - INFO -    Source: Two Sum - LeetCode - Google Chrome
+2026-04-01 22:53:05,920 - INFO -    Destination: ChatGPT - Google Chrome
+2026-04-01 22:53:05,920 - INFO -    Data length: 22 chars
+2026-04-01 22:53:05,920 - INFO -    Severity: 1.00
+2026-04-01 22:53:05,920 - INFO -    Action: BLOCKED
+2026-04-01 22:53:05,927 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 22:53:05,939 - INFO - \u2705 Block notification shown
+2026-04-01 22:53:05,968 - INFO - message received from os, Source App is ChatGPT - Google Chrome
+2026-04-01 22:53:05,973 - INFO - \u2705 Payload sent successfully
+2026-04-01 22:53:10,526 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 22:53:10,526 - WARNING -    Reason: [BLOCKED] Multiple patterns: Source Code, Database Connection String, Database Connection String | Severity: 100% | Policy: Block Source Code
+2026-04-01 22:53:10,526 - WARNING -    Severity: 1.00
+2026-04-01 22:53:10,526 - WARNING -    Destination: Claude - Google Chrome
+2026-04-01 22:53:10,529 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 22:53:10,530 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 22:53:10,530 - INFO -    Hostname: SHINY
+2026-04-01 22:53:10,530 - INFO -    Source: ChatGPT - Google Chrome
+2026-04-01 22:53:10,531 - INFO -    Destination: Claude - Google Chrome
+2026-04-01 22:53:10,531 - INFO -    Data length: 22 chars
+2026-04-01 22:53:10,531 - INFO -    Severity: 1.00
+2026-04-01 22:53:10,531 - INFO -    Action: BLOCKED
+2026-04-01 22:53:10,534 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 22:53:10,549 - INFO - \u2705 Block notification shown
+2026-04-01 22:53:10,574 - INFO - \u2705 Payload sent successfully
+2026-04-01 22:53:10,577 - INFO - message received from os, Source App is Claude - Google Chrome
+2026-04-01 22:54:40,379 - INFO - message received from os, Source App is Select DLP Policy to change | Clipboard DLP - Google Chrome
+2026-04-01 22:54:40,380 - INFO - Copied From Select DLP Policy to change | Clipboard DLP - Google Chrome
+2026-04-01 22:54:40,795 - INFO - \U0001f5bc\ufe0f Image: 2560×1368 px, ~199 KB — running OCR...
+2026-04-01 22:54:41,308 - INFO - message received from os, Source App is Select DLP Policy to change | Clipboard DLP - Google Chrome
+2026-04-01 22:54:42,360 - INFO - \U0001f5bc\ufe0f OCR extracted 936 chars from image
+2026-04-01 22:54:42,363 - INFO - \U0001f50d [IMAGE-OCR] Running security analysis (936 chars)...
+2026-04-01 22:54:42,366 - INFO - \u2705 [IMAGE-OCR] Detection complete:
+2026-04-01 22:54:42,366 - INFO -    Action:   ALLOWED
+2026-04-01 22:54:42,366 - INFO -    Severity: 0.00
+2026-04-01 22:54:42,366 - INFO -    Summary:  No sensitive data detected
+2026-04-01 22:54:42,366 - INFO -    Cache size: 2
+2026-04-01 22:54:44,993 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 22:54:45,271 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 22:54:50,385 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 23:03:36,110 - INFO - message received from os, Source App is mynewproject - Antigravity - clipboard_monitor.py
+2026-04-01 23:03:36,113 - INFO - encrypted text is ENC:gAAAAABpzVbwm8dyd90e4aRqAXy1kTj7fA2yrdE7h6qMdp...
+2026-04-01 23:03:36,116 - INFO - Copied From mynewproject - Antigravity - clipboard_monitor.py
+2026-04-01 23:03:36,117 - INFO - \U0001f50d [TEXT] Running security analysis (29149 chars)...
+2026-04-01 23:03:36,164 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:03:36,164 - INFO -    Action:   BLOCKED
+2026-04-01 23:03:36,164 - INFO -    Severity: 1.00
+2026-04-01 23:03:36,164 - INFO -    Summary:  [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-01 23:03:36,164 - INFO -    Cache size: 3
+2026-04-01 23:03:36,180 - INFO - message received from os, Source App is mynewproject - Antigravity - clipboard_monitor.py
+2026-04-01 23:03:53,769 - INFO - message received from os, Source App is mynewproject - Antigravity - clipboard_monitor.py
+2026-04-01 23:03:53,772 - INFO - encrypted text is ENC:gAAAAABpzVcBEIfOE4_WLWiMl1CjeFsbhFawx_pqcm1UsV...
+2026-04-01 23:03:53,824 - INFO - message received from os, Source App is mynewproject - Antigravity - clipboard_monitor.py
+2026-04-01 23:05:38,325 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:05:38,325 - WARNING -    Reason: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-01 23:05:38,325 - WARNING -    Severity: 1.00
+2026-04-01 23:05:38,325 - WARNING -    Destination: Longest Palindromic Substring - LeetCode - Google Chrome
+2026-04-01 23:05:38,328 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:05:38,328 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:05:38,328 - INFO -    Hostname: SHINY
+2026-04-01 23:05:38,329 - INFO -    Source: mynewproject - Antigravity - clipboard_monitor.py
+2026-04-01 23:05:38,329 - INFO -    Destination: Longest Palindromic Substring - LeetCode - Google Chrome
+2026-04-01 23:05:38,329 - INFO -    Data length: 22 chars
+2026-04-01 23:05:38,329 - INFO -    Severity: 1.00
+2026-04-01 23:05:38,330 - INFO -    Action: BLOCKED
+2026-04-01 23:05:38,332 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:05:38,357 - INFO - \u2705 Block notification shown
+2026-04-01 23:05:38,376 - INFO - message received from os, Source App is Longest Palindromic Substring - LeetCode - Google Chrome
+2026-04-01 23:05:38,382 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:05:50,161 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:05:50,161 - WARNING -    Reason: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-01 23:05:50,161 - WARNING -    Severity: 1.00
+2026-04-01 23:05:50,161 - WARNING -    Destination: ChatGPT - Google Chrome
+2026-04-01 23:05:50,163 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:05:50,164 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:05:50,164 - INFO -    Hostname: SHINY
+2026-04-01 23:05:50,164 - INFO -    Source: Longest Palindromic Substring - LeetCode - Google Chrome
+2026-04-01 23:05:50,164 - INFO -    Destination: ChatGPT - Google Chrome
+2026-04-01 23:05:50,164 - INFO -    Data length: 22 chars
+2026-04-01 23:05:50,165 - INFO -    Severity: 1.00
+2026-04-01 23:05:50,165 - INFO -    Action: BLOCKED
+2026-04-01 23:05:50,167 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:05:50,180 - INFO - \u2705 Block notification shown
+2026-04-01 23:05:50,211 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:05:50,212 - INFO - message received from os, Source App is ChatGPT - Google Chrome
+2026-04-01 23:05:56,569 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:05:56,569 - WARNING -    Reason: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-01 23:05:56,569 - WARNING -    Severity: 1.00
+2026-04-01 23:05:56,569 - WARNING -    Destination: Claude - Google Chrome
+2026-04-01 23:05:56,571 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:05:56,571 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:05:56,572 - INFO -    Hostname: SHINY
+2026-04-01 23:05:56,572 - INFO -    Source: ChatGPT - Google Chrome
+2026-04-01 23:05:56,572 - INFO -    Destination: Claude - Google Chrome
+2026-04-01 23:05:56,572 - INFO -    Data length: 22 chars
+2026-04-01 23:05:56,572 - INFO -    Severity: 1.00
+2026-04-01 23:05:56,573 - INFO -    Action: BLOCKED
+2026-04-01 23:05:56,575 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:05:56,595 - INFO - \u2705 Block notification shown
+2026-04-01 23:05:56,614 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:05:56,620 - INFO - message received from os, Source App is Claude - Google Chrome
+2026-04-01 23:09:11,263 - INFO - message received from os, Source App is Test Credit Card Account Numbers - Google Chrome
+2026-04-01 23:09:11,275 - INFO - encrypted text is ENC:gAAAAABpzVg_3WXpaBpQy5cVAqj8bzOMhWFcow9aqWalX0...
+2026-04-01 23:09:11,276 - INFO - Copied From Test Credit Card Account Numbers - Google Chrome
+2026-04-01 23:09:11,276 - INFO - \U0001f50d [TEXT] Running security analysis (35 chars)...
+2026-04-01 23:09:11,281 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:09:11,281 - INFO -    Action:   BLOCKED
+2026-04-01 23:09:11,281 - INFO -    Severity: 1.00
+2026-04-01 23:09:11,281 - INFO -    Summary:  [BLOCKED] Credit Card detected | Severity: 100% | Policy: Block Credit Cards to chat apps
+2026-04-01 23:09:11,281 - INFO -    Cache size: 4
+2026-04-01 23:09:11,329 - INFO - message received from os, Source App is Test Credit Card Account Numbers - Google Chrome
+2026-04-01 23:09:30,676 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:09:30,676 - WARNING -    Reason: [BLOCKED] Credit Card detected | Severity: 100% | Policy: Block Credit Cards to chat apps
+2026-04-01 23:09:30,676 - WARNING -    Severity: 1.00
+2026-04-01 23:09:30,676 - WARNING -    Destination: WhatsApp
+2026-04-01 23:09:30,678 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:09:30,678 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:09:30,678 - INFO -    Hostname: SHINY
+2026-04-01 23:09:30,678 - INFO -    Source: Test Credit Card Account Numbers - Google Chrome
+2026-04-01 23:09:30,678 - INFO -    Destination: WhatsApp
+2026-04-01 23:09:30,679 - INFO -    Data length: 22 chars
+2026-04-01 23:09:30,679 - INFO -    Severity: 1.00
+2026-04-01 23:09:30,679 - INFO -    Action: BLOCKED
+2026-04-01 23:09:30,680 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:09:30,694 - INFO - \u2705 Block notification shown
+2026-04-01 23:09:30,707 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:09:30,727 - INFO - message received from os, Source App is WhatsApp
+2026-04-01 23:10:20,096 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:10:20,096 - WARNING -    Reason: [BLOCKED] Credit Card detected | Severity: 100% | Policy: Block Credit Cards to chat apps
+2026-04-01 23:10:20,096 - WARNING -    Severity: 1.00
+2026-04-01 23:10:20,096 - WARNING -    Destination: New Tab - Google Chrome
+2026-04-01 23:10:20,097 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:10:20,098 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:10:20,098 - INFO -    Hostname: SHINY
+2026-04-01 23:10:20,098 - INFO -    Source: WhatsApp
+2026-04-01 23:10:20,098 - INFO -    Destination: New Tab - Google Chrome
+2026-04-01 23:10:20,098 - INFO -    Data length: 22 chars
+2026-04-01 23:10:20,098 - INFO -    Severity: 1.00
+2026-04-01 23:10:20,099 - INFO -    Action: BLOCKED
+2026-04-01 23:10:20,100 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:10:20,111 - INFO - \u2705 Block notification shown
+2026-04-01 23:10:20,130 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:10:20,147 - INFO - message received from os, Source App is New Tab - Google Chrome
+2026-04-01 23:17:35,629 - INFO - message received from os, Source App is mynewproject - Antigravity - security_callback.py
+2026-04-01 23:17:35,630 - INFO - encrypted text is ENC:gAAAAABpzVo3r7qGxELbWzbDh610R0PkPvzR60hkt9LTFu...
+2026-04-01 23:17:35,631 - INFO - Copied From mynewproject - Antigravity - security_callback.py
+2026-04-01 23:17:35,631 - INFO - \U0001f50d [TEXT] Running security analysis (32 chars)...
+2026-04-01 23:17:35,632 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:17:35,632 - INFO -    Action:   ALLOWED
+2026-04-01 23:17:35,632 - INFO -    Severity: 0.00
+2026-04-01 23:17:35,632 - INFO -    Summary:  No sensitive data detected
+2026-04-01 23:17:35,632 - INFO -    Cache size: 5
+2026-04-01 23:17:35,682 - INFO - message received from os, Source App is mynewproject - Antigravity - security_callback.py
+2026-04-01 23:17:49,257 - INFO - Decrypted text ready for paste
+2026-04-01 23:17:49,257 - INFO - Destination: Search
+2026-04-01 23:17:49,258 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:17:49,259 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:17:49,259 - INFO -    Hostname: SHINY
+2026-04-01 23:17:49,259 - INFO -    Source: mynewproject - Antigravity - security_callback.py
+2026-04-01 23:17:49,259 - INFO -    Destination: Search
+2026-04-01 23:17:49,259 - INFO -    Data length: 32 chars
+2026-04-01 23:17:49,259 - INFO -    Severity: 0.00
+2026-04-01 23:17:49,259 - INFO -    Action: ALLOWED
+2026-04-01 23:17:49,261 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:17:49,291 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:17:49,772 - INFO - \u2705 Encrypted clipboard restored
+2026-04-01 23:18:04,731 - INFO - Decrypted text ready for paste
+2026-04-01 23:18:04,731 - INFO - Destination: *my aadhar number is 472843739210 - Notepad
+2026-04-01 23:18:04,732 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:18:04,732 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:18:04,732 - INFO -    Hostname: SHINY
+2026-04-01 23:18:04,733 - INFO -    Source: mynewproject - Antigravity - security_callback.py
+2026-04-01 23:18:04,733 - INFO -    Destination: *my aadhar number is 472843739210 - Notepad
+2026-04-01 23:18:04,733 - INFO -    Data length: 32 chars
+2026-04-01 23:18:04,733 - INFO -    Severity: 0.00
+2026-04-01 23:18:04,733 - INFO -    Action: ALLOWED
+2026-04-01 23:18:04,735 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:18:04,765 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:18:05,241 - INFO - \u2705 Encrypted clipboard restored
+2026-04-01 23:18:22,195 - INFO - Decrypted text ready for paste
+2026-04-01 23:18:22,195 - INFO - Destination: WhatsApp
+2026-04-01 23:18:22,196 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:18:22,196 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:18:22,196 - INFO -    Hostname: SHINY
+2026-04-01 23:18:22,196 - INFO -    Source: mynewproject - Antigravity - security_callback.py
+2026-04-01 23:18:22,197 - INFO -    Destination: WhatsApp
+2026-04-01 23:18:22,197 - INFO -    Data length: 32 chars
+2026-04-01 23:18:22,197 - INFO -    Severity: 0.00
+2026-04-01 23:18:22,197 - INFO -    Action: ALLOWED
+2026-04-01 23:18:22,198 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:18:22,230 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:18:22,704 - INFO - \u2705 Encrypted clipboard restored
+2026-04-01 23:18:22,756 - INFO - message received from os, Source App is WhatsApp
+2026-04-01 23:20:36,604 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:20:36,614 - INFO - encrypted text is ENC:gAAAAABpzVrshepS50uydaaTFdLSwSCAvFwCvPbKYJFiCv...
+2026-04-01 23:20:36,614 - INFO - Copied From *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:20:36,615 - INFO - \U0001f50d [TEXT] Running security analysis (66 chars)...
+2026-04-01 23:20:36,616 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:20:36,616 - INFO -    Action:   ALLOWED
+2026-04-01 23:20:36,616 - INFO -    Severity: 0.00
+2026-04-01 23:20:36,616 - INFO -    Summary:  No sensitive data detected
+2026-04-01 23:20:36,616 - INFO -    Cache size: 6
+2026-04-01 23:20:36,666 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:20:40,592 - INFO - Decrypted text ready for paste
+2026-04-01 23:20:40,592 - INFO - Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:20:40,593 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:20:40,594 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:20:40,594 - INFO -    Hostname: SHINY
+2026-04-01 23:20:40,594 - INFO -    Source: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:20:40,594 - INFO -    Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:20:40,594 - INFO -    Data length: 66 chars
+2026-04-01 23:20:40,594 - INFO -    Severity: 0.00
+2026-04-01 23:20:40,594 - INFO -    Action: ALLOWED
+2026-04-01 23:20:40,596 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:20:40,624 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:20:41,103 - INFO - \u2705 Encrypted clipboard restored
+2026-04-01 23:21:39,223 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:21:39,224 - INFO - encrypted text is ENC:gAAAAABpzVsrUt8QrSFwl3AJMieUoG53nIdfUfgCYTEj8W...
+2026-04-01 23:21:39,276 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:21:43,745 - INFO - Decrypted text ready for paste
+2026-04-01 23:21:43,745 - INFO - Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:21:43,746 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:21:43,746 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:21:43,746 - INFO -    Hostname: SHINY
+2026-04-01 23:21:43,746 - INFO -    Source: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:21:43,746 - INFO -    Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:21:43,747 - INFO -    Data length: 66 chars
+2026-04-01 23:21:43,747 - INFO -    Severity: 0.00
+2026-04-01 23:21:43,747 - INFO -    Action: ALLOWED
+2026-04-01 23:21:43,748 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:21:43,778 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:21:44,255 - INFO - \u2705 Encrypted clipboard restored
+2026-04-01 23:22:06,004 - INFO - message received from os, Source App is Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:22:06,004 - INFO - encrypted text is ENC:gAAAAABpzVtGiegjqphWoEtv3tXDvG9uyx_s0d8gXtx9zI...
+2026-04-01 23:22:06,005 - INFO - Copied From Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:22:06,006 - INFO - \U0001f50d [TEXT] Running security analysis (36 chars)...
+2026-04-01 23:22:06,019 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:22:06,019 - INFO -    Action:   BLOCKED
+2026-04-01 23:22:06,019 - INFO -    Severity: 1.00
+2026-04-01 23:22:06,019 - INFO -    Summary:  [BLOCKED] PAN Card detected | Severity: 100% | Policy: Block PAN cards
+2026-04-01 23:22:06,020 - INFO -    Cache size: 7
+2026-04-01 23:22:06,067 - INFO - message received from os, Source App is Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:22:11,748 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:22:11,748 - WARNING -    Reason: [BLOCKED] PAN Card detected | Severity: 100% | Policy: Block PAN cards
+2026-04-01 23:22:11,748 - WARNING -    Severity: 1.00
+2026-04-01 23:22:11,748 - WARNING -    Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:22:11,750 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:22:11,750 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:22:11,750 - INFO -    Hostname: SHINY
+2026-04-01 23:22:11,750 - INFO -    Source: Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:22:11,750 - INFO -    Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:22:11,751 - INFO -    Data length: 22 chars
+2026-04-01 23:22:11,751 - INFO -    Severity: 1.00
+2026-04-01 23:22:11,751 - INFO -    Action: BLOCKED
+2026-04-01 23:22:11,752 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:22:11,765 - INFO - \u2705 Block notification shown
+2026-04-01 23:22:11,780 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:22:11,799 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:22:49,029 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:22:49,029 - WARNING -    Reason: [BLOCKED] PAN Card detected | Severity: 100% | Policy: Block PAN cards
+2026-04-01 23:22:49,029 - WARNING -    Severity: 1.00
+2026-04-01 23:22:49,029 - WARNING -    Destination: WhatsApp
+2026-04-01 23:22:49,031 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:22:49,031 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:22:49,031 - INFO -    Hostname: SHINY
+2026-04-01 23:22:49,031 - INFO -    Source: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:22:49,031 - INFO -    Destination: WhatsApp
+2026-04-01 23:22:49,031 - INFO -    Data length: 22 chars
+2026-04-01 23:22:49,031 - INFO -    Severity: 1.00
+2026-04-01 23:22:49,031 - INFO -    Action: BLOCKED
+2026-04-01 23:22:49,033 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:22:49,044 - INFO - \u2705 Block notification shown
+2026-04-01 23:22:49,062 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:22:49,080 - INFO - message received from os, Source App is WhatsApp
+2026-04-01 23:23:43,949 - INFO - message received from os, Source App is Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:23:43,949 - INFO - encrypted text is ENC:gAAAAABpzVunvDQZpA79YBFcu4yKw5UaeEn00XsBjrHgB-...
+2026-04-01 23:23:44,001 - INFO - message received from os, Source App is Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:23:48,427 - INFO - Decrypted text ready for paste
+2026-04-01 23:23:48,427 - INFO - Destination: cl1p.net - The internet clipboard - Google Chrome
+2026-04-01 23:23:48,428 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:23:48,428 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:23:48,429 - INFO -    Hostname: SHINY
+2026-04-01 23:23:48,429 - INFO -    Source: Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:23:48,429 - INFO -    Destination: cl1p.net - The internet clipboard - Google Chrome
+2026-04-01 23:23:48,429 - INFO -    Data length: 36 chars
+2026-04-01 23:23:48,429 - INFO -    Severity: 0.49
+2026-04-01 23:23:48,429 - INFO -    Action: ALLOWED
+2026-04-01 23:23:48,431 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:23:48,469 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:23:48,936 - INFO - \u2705 Encrypted clipboard restored
+2026-04-01 23:24:05,442 - INFO - Decrypted text ready for paste
+2026-04-01 23:24:05,443 - INFO - Destination: Claude - Google Chrome
+2026-04-01 23:24:05,443 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:24:05,444 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:24:05,444 - INFO -    Hostname: SHINY
+2026-04-01 23:24:05,444 - INFO -    Source: Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:24:05,445 - INFO -    Destination: Claude - Google Chrome
+2026-04-01 23:24:05,445 - INFO -    Data length: 36 chars
+2026-04-01 23:24:05,445 - INFO -    Severity: 0.49
+2026-04-01 23:24:05,445 - INFO -    Action: ALLOWED
+2026-04-01 23:24:05,448 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:24:05,489 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:24:05,952 - INFO - \u2705 Encrypted clipboard restored
+2026-04-01 23:24:13,178 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:24:13,178 - WARNING -    Reason: [BLOCKED] PAN Card detected | Severity: 100% | Policy: Block PAN cards
+2026-04-01 23:24:13,178 - WARNING -    Severity: 1.00
+2026-04-01 23:24:13,178 - WARNING -    Destination: ChatGPT - Google Chrome
+2026-04-01 23:24:13,180 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:24:13,180 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:24:13,180 - INFO -    Hostname: SHINY
+2026-04-01 23:24:13,180 - INFO -    Source: Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:24:13,180 - INFO -    Destination: ChatGPT - Google Chrome
+2026-04-01 23:24:13,180 - INFO -    Data length: 22 chars
+2026-04-01 23:24:13,181 - INFO -    Severity: 1.00
+2026-04-01 23:24:13,181 - INFO -    Action: BLOCKED
+2026-04-01 23:24:13,182 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:24:13,193 - INFO - \u2705 Block notification shown
+2026-04-01 23:24:13,215 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:24:13,229 - INFO - message received from os, Source App is ChatGPT - Google Chrome
+2026-04-01 23:26:03,619 - INFO - message received from os, Source App is ChatGPT - Google Chrome
+2026-04-01 23:26:03,619 - INFO - encrypted text is ENC:gAAAAABpzVwzD4WxmgdvFruhmIceI2dFvlllyTLhI-cQfH...
+2026-04-01 23:26:03,620 - INFO - Copied From ChatGPT - Google Chrome
+2026-04-01 23:26:03,621 - INFO - \U0001f50d [TEXT] Running security analysis (22 chars)...
+2026-04-01 23:26:03,621 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:26:03,621 - INFO -    Action:   ALLOWED
+2026-04-01 23:26:03,622 - INFO -    Severity: 0.00
+2026-04-01 23:26:03,622 - INFO -    Summary:  No sensitive data detected
+2026-04-01 23:26:03,622 - INFO -    Cache size: 8
+2026-04-01 23:26:03,672 - INFO - message received from os, Source App is ChatGPT - Google Chrome
+2026-04-01 23:26:08,196 - INFO - Decrypted text ready for paste
+2026-04-01 23:26:08,196 - INFO - Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:26:08,197 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:26:08,197 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:26:08,197 - INFO -    Hostname: SHINY
+2026-04-01 23:26:08,198 - INFO -    Source: ChatGPT - Google Chrome
+2026-04-01 23:26:08,198 - INFO -    Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:26:08,198 - INFO -    Data length: 22 chars
+2026-04-01 23:26:08,198 - INFO -    Severity: 0.00
+2026-04-01 23:26:08,198 - INFO -    Action: ALLOWED
+2026-04-01 23:26:08,200 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:26:08,234 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:26:08,708 - INFO - \u2705 Encrypted clipboard restored
+2026-04-01 23:29:06,471 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:29:06,472 - INFO - encrypted text is ENC:gAAAAABpzVzqca2295fOeHNfMVWy_MmPY4TN-KGLK10asq...
+2026-04-01 23:29:06,473 - INFO - Copied From *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:29:06,474 - INFO - \U0001f50d [TEXT] Running security analysis (38 chars)...
+2026-04-01 23:29:06,477 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:29:06,477 - INFO -    Action:   BLOCKED
+2026-04-01 23:29:06,477 - INFO -    Severity: 1.00
+2026-04-01 23:29:06,477 - INFO -    Summary:  [BLOCKED] AWS Access Key detected | Severity: 100% | Policy: Block AWS keys
+2026-04-01 23:29:06,477 - INFO -    Cache size: 9
+2026-04-01 23:29:06,526 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:29:21,286 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:29:21,286 - WARNING -    Reason: [BLOCKED] AWS Access Key detected | Severity: 100% | Policy: Block AWS keys
+2026-04-01 23:29:21,286 - WARNING -    Severity: 1.00
+2026-04-01 23:29:21,286 - WARNING -    Destination: New Tab - Google Chrome
+2026-04-01 23:29:21,288 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:29:21,288 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:29:21,288 - INFO -    Hostname: SHINY
+2026-04-01 23:29:21,288 - INFO -    Source: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:29:21,288 - INFO -    Destination: New Tab - Google Chrome
+2026-04-01 23:29:21,288 - INFO -    Data length: 22 chars
+2026-04-01 23:29:21,288 - INFO -    Severity: 1.00
+2026-04-01 23:29:21,289 - INFO -    Action: BLOCKED
+2026-04-01 23:29:21,290 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:29:21,303 - INFO - \u2705 Block notification shown
+2026-04-01 23:29:21,323 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:29:21,337 - INFO - message received from os, Source App is New Tab - Google Chrome
+2026-04-01 23:29:31,122 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:29:31,122 - WARNING -    Reason: [BLOCKED] AWS Access Key detected | Severity: 100% | Policy: Block AWS keys
+2026-04-01 23:29:31,122 - WARNING -    Severity: 1.00
+2026-04-01 23:29:31,122 - WARNING -    Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:29:31,124 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:29:31,124 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:29:31,124 - INFO -    Hostname: SHINY
+2026-04-01 23:29:31,124 - INFO -    Source: New Tab - Google Chrome
+2026-04-01 23:29:31,125 - INFO -    Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:29:31,125 - INFO -    Data length: 22 chars
+2026-04-01 23:29:31,125 - INFO -    Severity: 1.00
+2026-04-01 23:29:31,125 - INFO -    Action: BLOCKED
+2026-04-01 23:29:31,127 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:29:31,138 - INFO - \u2705 Block notification shown
+2026-04-01 23:29:31,158 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:29:31,173 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:29:47,335 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:29:47,335 - WARNING -    Reason: [BLOCKED] AWS Access Key detected | Severity: 100% | Policy: Block AWS keys
+2026-04-01 23:29:47,335 - WARNING -    Severity: 1.00
+2026-04-01 23:29:47,335 - WARNING -    Destination: WhatsApp
+2026-04-01 23:29:47,337 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:29:47,337 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:29:47,337 - INFO -    Hostname: SHINY
+2026-04-01 23:29:47,337 - INFO -    Source: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:29:47,337 - INFO -    Destination: WhatsApp
+2026-04-01 23:29:47,338 - INFO -    Data length: 22 chars
+2026-04-01 23:29:47,338 - INFO -    Severity: 1.00
+2026-04-01 23:29:47,338 - INFO -    Action: BLOCKED
+2026-04-01 23:29:47,339 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:29:47,351 - INFO - \u2705 Block notification shown
+2026-04-01 23:29:47,370 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:29:47,386 - INFO - message received from os, Source App is WhatsApp
+2026-04-01 23:41:56,625 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:41:56,626 - INFO - encrypted text is ENC:gAAAAABpzV_sBq-_swFr_usIsvlXZx2Sa1Uy643WBD9DVN...
+2026-04-01 23:41:56,627 - INFO - Copied From *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:41:56,627 - INFO - \U0001f50d [TEXT] Running security analysis (16 chars)...
+2026-04-01 23:41:56,628 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:41:56,628 - INFO -    Action:   ALLOWED
+2026-04-01 23:41:56,629 - INFO -    Severity: 0.00
+2026-04-01 23:41:56,629 - INFO -    Summary:  No sensitive data detected
+2026-04-01 23:41:56,629 - INFO -    Cache size: 10
+2026-04-01 23:41:56,681 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:42:07,482 - INFO - Decrypted text ready for paste
+2026-04-01 23:42:07,482 - INFO - Destination: WhatsApp
+2026-04-01 23:42:07,485 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:42:07,487 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:42:07,488 - INFO -    Hostname: SHINY
+2026-04-01 23:42:07,488 - INFO -    Source: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:42:07,488 - INFO -    Destination: WhatsApp
+2026-04-01 23:42:07,488 - INFO -    Data length: 16 chars
+2026-04-01 23:42:07,488 - INFO -    Severity: 0.00
+2026-04-01 23:42:07,488 - INFO -    Action: ALLOWED
+2026-04-01 23:42:07,499 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:42:07,526 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:42:08,016 - INFO - \u2705 Encrypted clipboard restored
+2026-04-01 23:42:42,355 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:42:42,356 - INFO - encrypted text is ENC:gAAAAABpzWAaRfdyXmg0TA4w5udSBIrbWbvn5JwDMal1jL...
+2026-04-01 23:42:42,356 - INFO - Copied From *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:42:42,357 - INFO - \U0001f50d [TEXT] Running security analysis (32 chars)...
+2026-04-01 23:42:42,361 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:42:42,361 - INFO -    Action:   BLOCKED
+2026-04-01 23:42:42,361 - INFO -    Severity: 1.00
+2026-04-01 23:42:42,361 - INFO -    Summary:  [BLOCKED] System Password detected | Severity: 100% | Policy: Block Passwords
+2026-04-01 23:42:42,361 - INFO -    Cache size: 11
+2026-04-01 23:42:42,409 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:42:53,938 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:42:53,938 - WARNING -    Reason: [BLOCKED] System Password detected | Severity: 100% | Policy: Block Passwords
+2026-04-01 23:42:53,938 - WARNING -    Severity: 1.00
+2026-04-01 23:42:53,938 - WARNING -    Destination: WhatsApp
+2026-04-01 23:42:53,940 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:42:53,940 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:42:53,940 - INFO -    Hostname: SHINY
+2026-04-01 23:42:53,940 - INFO -    Source: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:42:53,941 - INFO -    Destination: WhatsApp
+2026-04-01 23:42:53,941 - INFO -    Data length: 22 chars
+2026-04-01 23:42:53,941 - INFO -    Severity: 1.00
+2026-04-01 23:42:53,941 - INFO -    Action: BLOCKED
+2026-04-01 23:42:53,943 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:42:53,961 - INFO - \u2705 Block notification shown
+2026-04-01 23:42:53,979 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:42:53,989 - INFO - message received from os, Source App is WhatsApp
+2026-04-01 23:44:18,191 - INFO - message received from os, Source App is Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 23:44:18,191 - INFO - Copied From Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 23:44:19,215 - INFO - message received from os, Source App is Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 23:44:19,292 - INFO - \U0001f5bc\ufe0f Image: 2560×1368 px, ~285 KB — running OCR...
+2026-04-01 23:44:21,991 - INFO - \U0001f5bc\ufe0f OCR extracted 1728 chars from image
+2026-04-01 23:44:21,994 - INFO - \U0001f50d [IMAGE-OCR] Running security analysis (1728 chars)...
+2026-04-01 23:44:21,997 - INFO - \u2705 [IMAGE-OCR] Detection complete:
+2026-04-01 23:44:21,997 - INFO -    Action:   ALLOWED
+2026-04-01 23:44:21,997 - INFO -    Severity: 0.00
+2026-04-01 23:44:21,997 - INFO -    Summary:  No sensitive data detected
+2026-04-01 23:44:21,997 - INFO -    Cache size: 12
+2026-04-01 23:44:36,612 - INFO - message received from os, Source App is Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 23:44:37,493 - INFO - message received from os, Source App is Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 23:44:40,670 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 23:44:40,800 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 23:44:45,458 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 23:51:51,567 - INFO - message received from os, Source App is mynewproject - Antigravity - clipboard_monitor.py
+2026-04-01 23:51:51,568 - INFO - encrypted text is ENC:gAAAAABpzWI_DBb4JXnv8nPtLav6FXMUez6x7P6Emi17Tt...
+2026-04-01 23:51:51,570 - INFO - Copied From mynewproject - Antigravity - clipboard_monitor.py
+2026-04-01 23:51:51,571 - INFO - \U0001f50d [TEXT] Running security analysis (29276 chars)...
+2026-04-01 23:51:51,606 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:51:51,606 - INFO -    Action:   BLOCKED
+2026-04-01 23:51:51,606 - INFO -    Severity: 1.00
+2026-04-01 23:51:51,606 - INFO -    Summary:  [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-01 23:51:51,606 - INFO -    Cache size: 13
+2026-04-01 23:51:51,654 - INFO - message received from os, Source App is mynewproject - Antigravity - clipboard_monitor.py
+2026-04-01 23:52:14,921 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:52:14,921 - WARNING -    Reason: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-01 23:52:14,921 - WARNING -    Severity: 1.00
+2026-04-01 23:52:14,921 - WARNING -    Destination: Claude - Google Chrome
+2026-04-01 23:52:14,923 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:52:14,924 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:52:14,924 - INFO -    Hostname: SHINY
+2026-04-01 23:52:14,924 - INFO -    Source: mynewproject - Antigravity - clipboard_monitor.py
+2026-04-01 23:52:14,924 - INFO -    Destination: Claude - Google Chrome
+2026-04-01 23:52:14,924 - INFO -    Data length: 22 chars
+2026-04-01 23:52:14,924 - INFO -    Severity: 1.00
+2026-04-01 23:52:14,924 - INFO -    Action: BLOCKED
+2026-04-01 23:52:14,929 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:52:14,953 - INFO - \u2705 Block notification shown
+2026-04-01 23:52:14,969 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:52:14,972 - INFO - message received from os, Source App is Claude - Google Chrome
+2026-04-01 23:53:16,912 - INFO - \U0001f6d1 Clipboard monitoring stopped
+2026-04-01 23:53:38,218 - INFO - Clipboard Agent Initialized
+2026-04-01 23:53:38,218 - INFO - Key Generated - Secret Key is : <cryptography.fernet.Fernet object at 0x00000184A20891D0>
+2026-04-01 23:53:38,218 - INFO - \u2705 Using LRU Cache (max 1000 entries)
+2026-04-01 23:53:38,434 - INFO - Registered Windows Class
+2026-04-01 23:53:38,434 - INFO - Clipboard Monitoring Started
+2026-04-01 23:53:38,435 - INFO - Created Window - The hwnd id is 2425796
+2026-04-01 23:53:53,555 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-01 23:53:53,557 - INFO - encrypted text is ENC:gAAAAABpzWK5J0EhvKCJ8feJQ0GbL_pldNNkhQ0xs7rPcq...
+2026-04-01 23:53:53,558 - INFO - Copied From clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-01 23:53:53,559 - INFO - \U0001f50d [TEXT] Running security analysis (29276 chars)...
+2026-04-01 23:53:53,591 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:53:53,592 - INFO -    Action:   BLOCKED
+2026-04-01 23:53:53,592 - INFO -    Severity: 1.00
+2026-04-01 23:53:53,592 - INFO -    Summary:  [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-01 23:53:53,592 - INFO -    Cache size: 1
+2026-04-01 23:53:53,610 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-01 23:53:59,407 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:53:59,407 - WARNING -    Reason: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-01 23:53:59,407 - WARNING -    Severity: 1.00
+2026-04-01 23:53:59,407 - WARNING -    Destination: Claude - Google Chrome
+2026-04-01 23:53:59,412 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:53:59,412 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:53:59,413 - INFO -    Hostname: SHINY
+2026-04-01 23:53:59,413 - INFO -    Source: clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-01 23:53:59,413 - INFO -    Destination: Claude - Google Chrome
+2026-04-01 23:53:59,414 - INFO -    Data length: 29276 chars
+2026-04-01 23:53:59,414 - INFO -    Severity: 1.00
+2026-04-01 23:53:59,414 - INFO -    Action: BLOCKED
+2026-04-01 23:53:59,419 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:53:59,451 - INFO - \u2705 Block notification shown
+2026-04-01 23:53:59,458 - INFO - message received from os, Source App is Claude - Google Chrome
+2026-04-01 23:53:59,464 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:54:24,416 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:54:24,418 - INFO - encrypted text is ENC:gAAAAABpzWLYlOQxcMjNlv6DFQuXZGsgSVfA31nHxpqLXN...
+2026-04-01 23:54:24,418 - INFO - Copied From *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:54:24,419 - INFO - \U0001f50d [TEXT] Running security analysis (32 chars)...
+2026-04-01 23:54:24,424 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:54:24,424 - INFO -    Action:   BLOCKED
+2026-04-01 23:54:24,424 - INFO -    Severity: 1.00
+2026-04-01 23:54:24,424 - INFO -    Summary:  [BLOCKED] System Password detected | Severity: 100% | Policy: Block Passwords
+2026-04-01 23:54:24,424 - INFO -    Cache size: 2
+2026-04-01 23:54:24,472 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:54:58,300 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:54:58,300 - WARNING -    Reason: [BLOCKED] System Password detected | Severity: 100% | Policy: Block Passwords
+2026-04-01 23:54:58,300 - WARNING -    Severity: 1.00
+2026-04-01 23:54:58,300 - WARNING -    Destination: WhatsApp
+2026-04-01 23:54:58,302 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:54:58,309 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:54:58,309 - INFO -    Hostname: SHINY
+2026-04-01 23:54:58,309 - INFO -    Source: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:54:58,310 - INFO -    Destination: WhatsApp
+2026-04-01 23:54:58,310 - INFO -    Data length: 32 chars
+2026-04-01 23:54:58,310 - INFO -    Severity: 1.00
+2026-04-01 23:54:58,310 - INFO -    Action: BLOCKED
+2026-04-01 23:54:58,314 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:54:58,317 - INFO - \u2705 Block notification shown
+2026-04-01 23:54:58,340 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:54:58,351 - INFO - message received from os, Source App is WhatsApp
+2026-04-01 23:55:34,239 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:55:34,240 - INFO - encrypted text is ENC:gAAAAABpzWMeWc3OvYT4UeWjYPEzIwToIca9UdfDS7kEhX...
+2026-04-01 23:55:34,242 - INFO - Copied From *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:55:34,243 - INFO - \U0001f50d [TEXT] Running security analysis (68 chars)...
+2026-04-01 23:55:34,244 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:55:34,244 - INFO -    Action:   ALLOWED
+2026-04-01 23:55:34,244 - INFO -    Severity: 0.00
+2026-04-01 23:55:34,244 - INFO -    Summary:  No sensitive data detected
+2026-04-01 23:55:34,244 - INFO -    Cache size: 3
+2026-04-01 23:55:34,295 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:56:05,690 - INFO - Decrypted text ready for paste
+2026-04-01 23:56:05,690 - INFO - Destination: WhatsApp
+2026-04-01 23:56:05,691 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:56:05,692 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:56:05,692 - INFO -    Hostname: SHINY
+2026-04-01 23:56:05,692 - INFO -    Source: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:56:05,692 - INFO -    Destination: WhatsApp
+2026-04-01 23:56:05,692 - INFO -    Data length: 68 chars
+2026-04-01 23:56:05,693 - INFO -    Severity: 0.00
+2026-04-01 23:56:05,693 - INFO -    Action: ALLOWED
+2026-04-01 23:56:05,694 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:56:05,761 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:56:06,245 - INFO - \u2705 Encrypted clipboard restored
+2026-04-01 23:56:06,296 - INFO - message received from os, Source App is WhatsApp
+2026-04-01 23:57:05,095 - INFO - message received from os, Source App is Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:57:05,096 - INFO - encrypted text is ENC:gAAAAABpzWN5sbFjaj8qRbO_hSaP70zWF0yL8_23Cjvd3T...
+2026-04-01 23:57:05,097 - INFO - Copied From Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:57:05,098 - INFO - \U0001f50d [TEXT] Running security analysis (29 chars)...
+2026-04-01 23:57:05,103 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:57:05,103 - INFO -    Action:   BLOCKED
+2026-04-01 23:57:05,103 - INFO -    Severity: 1.00
+2026-04-01 23:57:05,103 - INFO -    Summary:  [BLOCKED] PAN Card detected | Severity: 100% | Policy: Block PAN cards
+2026-04-01 23:57:05,103 - INFO -    Cache size: 4
+2026-04-01 23:57:05,151 - INFO - message received from os, Source App is Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:57:11,479 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:57:11,479 - WARNING -    Reason: [BLOCKED] PAN Card detected | Severity: 100% | Policy: Block PAN cards
+2026-04-01 23:57:11,479 - WARNING -    Severity: 1.00
+2026-04-01 23:57:11,479 - WARNING -    Destination: WhatsApp
+2026-04-01 23:57:11,481 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:57:11,481 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:57:11,481 - INFO -    Hostname: SHINY
+2026-04-01 23:57:11,481 - INFO -    Source: Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:57:11,482 - INFO -    Destination: WhatsApp
+2026-04-01 23:57:11,482 - INFO -    Data length: 29 chars
+2026-04-01 23:57:11,482 - INFO -    Severity: 1.00
+2026-04-01 23:57:11,482 - INFO -    Action: BLOCKED
+2026-04-01 23:57:11,484 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:57:11,496 - INFO - \u2705 Block notification shown
+2026-04-01 23:57:11,526 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:57:11,530 - INFO - message received from os, Source App is WhatsApp
+2026-04-01 23:57:44,970 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:57:44,971 - INFO - encrypted text is ENC:gAAAAABpzWOgi4K519u5zrDYlupUgOaAwwLuktj2G0LFr-...
+2026-04-01 23:57:44,972 - INFO - Copied From *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:57:44,973 - INFO - \U0001f50d [TEXT] Running security analysis (17 chars)...
+2026-04-01 23:57:44,973 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:57:44,973 - INFO -    Action:   ALLOWED
+2026-04-01 23:57:44,974 - INFO -    Severity: 0.00
+2026-04-01 23:57:44,974 - INFO -    Summary:  No sensitive data detected
+2026-04-01 23:57:44,974 - INFO -    Cache size: 5
+2026-04-01 23:57:45,024 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:57:48,979 - INFO - Decrypted text ready for paste
+2026-04-01 23:57:48,980 - INFO - Destination: WhatsApp
+2026-04-01 23:57:48,980 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:57:48,981 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:57:48,981 - INFO -    Hostname: SHINY
+2026-04-01 23:57:48,981 - INFO -    Source: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:57:48,981 - INFO -    Destination: WhatsApp
+2026-04-01 23:57:48,981 - INFO -    Data length: 17 chars
+2026-04-01 23:57:48,981 - INFO -    Severity: 0.00
+2026-04-01 23:57:48,981 - INFO -    Action: ALLOWED
+2026-04-01 23:57:48,983 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:57:49,015 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:57:49,540 - INFO - \u2705 Encrypted clipboard restored
+2026-04-01 23:58:10,111 - INFO - message received from os, Source App is Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:58:10,111 - INFO - encrypted text is ENC:gAAAAABpzWO6lUrbRYfURclcfO8xKW3m_ppxcyg2M5lIXI...
+2026-04-01 23:58:10,112 - INFO - Copied From Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:58:10,113 - INFO - \U0001f50d [TEXT] Running security analysis (10 chars)...
+2026-04-01 23:58:10,117 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:58:10,117 - INFO -    Action:   BLOCKED
+2026-04-01 23:58:10,117 - INFO -    Severity: 1.00
+2026-04-01 23:58:10,117 - INFO -    Summary:  [BLOCKED] PAN Card detected | Severity: 100% | Policy: Block PAN cards
+2026-04-01 23:58:10,118 - INFO -    Cache size: 6
+2026-04-01 23:58:10,165 - INFO - message received from os, Source App is Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:58:15,667 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:58:15,667 - WARNING -    Reason: [BLOCKED] PAN Card detected | Severity: 100% | Policy: Block PAN cards
+2026-04-01 23:58:15,667 - WARNING -    Severity: 1.00
+2026-04-01 23:58:15,667 - WARNING -    Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:58:15,668 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:58:15,669 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:58:15,669 - INFO -    Hostname: SHINY
+2026-04-01 23:58:15,669 - INFO -    Source: Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:58:15,669 - INFO -    Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:58:15,670 - INFO -    Data length: 10 chars
+2026-04-01 23:58:15,670 - INFO -    Severity: 1.00
+2026-04-01 23:58:15,670 - INFO -    Action: BLOCKED
+2026-04-01 23:58:15,672 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:58:15,684 - INFO - \u2705 Block notification shown
+2026-04-01 23:58:15,706 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:58:15,718 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:58:35,515 - INFO - message received from os, Source App is Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:58:35,516 - INFO - encrypted text is ENC:gAAAAABpzWPTvWBPXRxbASf-E9xSdnzJ5avDTkrLbm6qTf...
+2026-04-01 23:58:35,517 - INFO - Copied From Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:58:35,518 - INFO - \U0001f50d [TEXT] Running security analysis (10 chars)...
+2026-04-01 23:58:35,523 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-01 23:58:35,524 - INFO -    Action:   BLOCKED
+2026-04-01 23:58:35,524 - INFO -    Severity: 1.00
+2026-04-01 23:58:35,524 - INFO -    Summary:  [BLOCKED] PAN Card detected | Severity: 100% | Policy: Block PAN cards
+2026-04-01 23:58:35,524 - INFO -    Cache size: 7
+2026-04-01 23:58:35,570 - INFO - message received from os, Source App is Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:58:38,485 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:58:38,485 - WARNING -    Reason: [BLOCKED] PAN Card detected | Severity: 100% | Policy: Block PAN cards
+2026-04-01 23:58:38,485 - WARNING -    Severity: 1.00
+2026-04-01 23:58:38,485 - WARNING -    Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:58:38,487 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:58:38,487 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:58:38,487 - INFO -    Hostname: SHINY
+2026-04-01 23:58:38,488 - INFO -    Source: Indian PAN Sample & PII Data Examples | Protecto - Google Chrome
+2026-04-01 23:58:38,488 - INFO -    Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:58:38,488 - INFO -    Data length: 10 chars
+2026-04-01 23:58:38,488 - INFO -    Severity: 1.00
+2026-04-01 23:58:38,488 - INFO -    Action: BLOCKED
+2026-04-01 23:58:38,490 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:58:38,506 - INFO - \u2705 Block notification shown
+2026-04-01 23:58:38,531 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:58:38,536 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-01 23:59:08,556 - INFO - message received from os, Source App is Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 23:59:08,557 - INFO - Copied From Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 23:59:08,997 - INFO - \U0001f5bc\ufe0f Image: 2560×1368 px, ~446 KB — running OCR...
+2026-04-01 23:59:09,515 - INFO - message received from os, Source App is Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-01 23:59:12,135 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 23:59:16,507 - INFO - message received from os, Source App is Snipping Tool
+2026-04-01 23:59:16,679 - INFO - \U0001f5bc\ufe0f OCR extracted 3336 chars from image
+2026-04-01 23:59:16,681 - INFO - \U0001f50d [IMAGE-OCR] Running security analysis (3336 chars)...
+2026-04-01 23:59:16,687 - INFO - \u2705 [IMAGE-OCR] Detection complete:
+2026-04-01 23:59:16,687 - INFO -    Action:   BLOCKED
+2026-04-01 23:59:16,687 - INFO -    Severity: 1.00
+2026-04-01 23:59:16,687 - INFO -    Summary:  [BLOCKED] Multiple patterns: PAN Card, PAN Card, PAN Card | Severity: 100% | Policy: Block Passwords
+2026-04-01 23:59:16,687 - INFO -    Cache size: 8
+2026-04-01 23:59:19,180 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-01 23:59:19,180 - WARNING -    Reason: [BLOCKED] Multiple patterns: PAN Card, PAN Card, PAN Card | Severity: 100% | Policy: Block Passwords
+2026-04-01 23:59:19,180 - WARNING -    Severity: 1.00
+2026-04-01 23:59:19,181 - WARNING -    Destination: WhatsApp
+2026-04-01 23:59:19,184 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-01 23:59:19,185 - INFO - \U0001f4e6 Original Payload:
+2026-04-01 23:59:19,185 - INFO -    Hostname: SHINY
+2026-04-01 23:59:19,185 - INFO -    Source: Snipping Tool
+2026-04-01 23:59:19,185 - INFO -    Destination: WhatsApp
+2026-04-01 23:59:19,185 - INFO -    Data length: 3336 chars
+2026-04-01 23:59:19,185 - INFO -    Severity: 1.00
+2026-04-01 23:59:19,185 - INFO -    Action: BLOCKED
+2026-04-01 23:59:19,188 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-01 23:59:19,200 - INFO - \u2705 Block notification shown
+2026-04-01 23:59:19,224 - INFO - \u2705 Payload sent successfully
+2026-04-01 23:59:19,234 - INFO - message received from os, Source App is WhatsApp
+2026-04-01 23:59:32,169 - INFO - \U0001f6d1 Clipboard monitoring stopped
+2026-04-02 00:01:58,552 - INFO - Clipboard Agent Initialized
+2026-04-02 00:01:58,552 - INFO - Key Generated - Secret Key is : <cryptography.fernet.Fernet object at 0x000001DC4BB591D0>
+2026-04-02 00:01:58,552 - INFO - \u2705 Using LRU Cache (max 1000 entries)
+2026-04-02 00:01:58,743 - INFO - Registered Windows Class
+2026-04-02 00:01:58,743 - INFO - Clipboard Monitoring Started
+2026-04-02 00:01:58,744 - INFO - Created Window - The hwnd id is 1378078
+2026-04-02 00:02:24,328 - INFO - message received from os, Source App is SHINY | clipboard_monitor.py - mynewproject - Visual Studio Code | Blocked | Change Clipboard Log | Clipboard DLP - Google Chrome
+2026-04-02 00:02:24,329 - INFO - Copied From SHINY | clipboard_monitor.py - mynewproject - Visual Studio Code | Blocked | Change Clipboard Log | Clipboard DLP - Google Chrome
+2026-04-02 00:02:24,681 - INFO - \U0001f5bc\ufe0f Image: 2560×1368 px, ~161 KB — running OCR...
+2026-04-02 00:02:25,283 - INFO - message received from os, Source App is SHINY | clipboard_monitor.py - mynewproject - Visual Studio Code | Blocked | Change Clipboard Log | Clipboard DLP - Google Chrome
+2026-04-02 00:02:26,459 - INFO - \U0001f5bc\ufe0f OCR extracted 1109 chars from image
+2026-04-02 00:02:26,460 - INFO - \U0001f50d [IMAGE-OCR] Running security analysis (1109 chars)...
+2026-04-02 00:02:26,472 - INFO - \u2705 [IMAGE-OCR] Detection complete:
+2026-04-02 00:02:26,472 - INFO -    Action:   BLOCKED
+2026-04-02 00:02:26,472 - INFO -    Severity: 1.00
+2026-04-02 00:02:26,472 - INFO -    Summary:  [BLOCKED] Source Code and AWS Secret Key detected | Severity: 100% | Policy: Block Source Code
+2026-04-02 00:02:26,472 - INFO -    Cache size: 1
+2026-04-02 00:02:29,748 - INFO - message received from os, Source App is Snipping Tool
+2026-04-02 00:02:32,227 - INFO - message received from os, Source App is Snipping Tool
+2026-04-02 00:02:43,228 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-02 00:02:43,228 - WARNING -    Reason: [BLOCKED] Source Code and AWS Secret Key detected | Severity: 100% | Policy: Block Source Code
+2026-04-02 00:02:43,228 - WARNING -    Severity: 1.00
+2026-04-02 00:02:43,228 - WARNING -    Destination: WhatsApp
+2026-04-02 00:02:43,235 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-02 00:02:43,236 - INFO - \U0001f4e6 Original Payload:
+2026-04-02 00:02:43,236 - INFO -    Hostname: SHINY
+2026-04-02 00:02:43,236 - INFO -    Source: Snipping Tool
+2026-04-02 00:02:43,236 - INFO -    Destination: WhatsApp
+2026-04-02 00:02:43,236 - INFO -    Data length: 1109 chars
+2026-04-02 00:02:43,237 - INFO -    Severity: 1.00
+2026-04-02 00:02:43,237 - INFO -    Action: BLOCKED
+2026-04-02 00:02:43,242 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-02 00:02:43,273 - INFO - \u2705 Block notification shown
+2026-04-02 00:02:43,281 - INFO - \u2705 Payload sent successfully
+2026-04-02 00:02:43,282 - INFO - message received from os, Source App is WhatsApp
+2026-04-02 00:03:08,085 - INFO - message received from os, Source App is Snipping Tool
+2026-04-02 00:03:12,966 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-02 00:03:12,967 - WARNING -    Reason: [BLOCKED] Source Code and AWS Secret Key detected | Severity: 100% | Policy: Block Source Code
+2026-04-02 00:03:12,967 - WARNING -    Severity: 1.00
+2026-04-02 00:03:12,967 - WARNING -    Destination: WhatsApp
+2026-04-02 00:03:12,972 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-02 00:03:12,972 - INFO - \U0001f4e6 Original Payload:
+2026-04-02 00:03:12,972 - INFO -    Hostname: SHINY
+2026-04-02 00:03:12,972 - INFO -    Source: Snipping Tool
+2026-04-02 00:03:12,973 - INFO -    Destination: WhatsApp
+2026-04-02 00:03:12,973 - INFO -    Data length: 1109 chars
+2026-04-02 00:03:12,973 - INFO -    Severity: 1.00
+2026-04-02 00:03:12,973 - INFO -    Action: BLOCKED
+2026-04-02 00:03:12,976 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-02 00:03:12,989 - INFO - \u2705 Block notification shown
+2026-04-02 00:03:13,021 - INFO - message received from os, Source App is WhatsApp
+2026-04-02 00:03:15,038 - ERROR - \u274c Cannot connect to Django server!
+2026-04-02 00:03:23,539 - INFO - \U0001f6d1 Clipboard monitoring stopped
+2026-04-02 00:08:11,993 - INFO - Clipboard Agent Initialized
+2026-04-02 00:08:11,993 - INFO - Key Generated - Secret Key is : <cryptography.fernet.Fernet object at 0x0000022D001B91D0>
+2026-04-02 00:08:11,993 - INFO - \u2705 Using LRU Cache (max 1000 entries)
+2026-04-02 00:08:12,185 - INFO - Registered Windows Class
+2026-04-02 00:08:12,185 - INFO - Clipboard Monitoring Started
+2026-04-02 00:08:12,186 - INFO - Created Window - The hwnd id is 2164582
+2026-04-02 00:08:14,486 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 00:08:14,489 - INFO - encrypted text is ENC:gAAAAABpzWYWMgHTUcEQFIo7WI9_fP1HOxS7uqJyI9XUEu...
+2026-04-02 00:08:14,491 - INFO - Copied From clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 00:08:14,492 - INFO - \U0001f50d [TEXT] Running security analysis (29276 chars)...
+2026-04-02 00:08:14,526 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-02 00:08:14,526 - INFO -    Action:   BLOCKED
+2026-04-02 00:08:14,526 - INFO -    Severity: 1.00
+2026-04-02 00:08:14,526 - INFO -    Summary:  [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-02 00:08:14,526 - INFO -    Cache size: 1
+2026-04-02 00:08:14,555 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 00:08:18,163 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-02 00:08:18,163 - WARNING -    Reason: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-02 00:08:18,163 - WARNING -    Severity: 1.00
+2026-04-02 00:08:18,163 - WARNING -    Destination: Claude - Google Chrome
+2026-04-02 00:08:18,168 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-02 00:08:18,168 - INFO - \U0001f4e6 Original Payload:
+2026-04-02 00:08:18,169 - INFO -    Hostname: SHINY
+2026-04-02 00:08:18,170 - INFO -    Source: clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 00:08:18,170 - INFO -    Destination: Claude - Google Chrome
+2026-04-02 00:08:18,170 - INFO -    Data length: 29276 chars
+2026-04-02 00:08:18,170 - INFO -    Severity: 1.00
+2026-04-02 00:08:18,170 - INFO -    Action: BLOCKED
+2026-04-02 00:08:18,176 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-02 00:08:18,212 - INFO - \u2705 Payload sent successfully
+2026-04-02 00:08:18,215 - INFO - \u2705 Block notification shown
+2026-04-02 00:08:18,216 - INFO - message received from os, Source App is Claude - Google Chrome
+2026-04-02 00:08:23,260 - INFO - message received from os, Source App is Claude - Google Chrome
+2026-04-02 00:08:23,264 - INFO - Copied From Claude - Google Chrome
+2026-04-02 00:08:23,698 - INFO - \U0001f5bc\ufe0f Image: 2560×1368 px, ~118 KB — running OCR...
+2026-04-02 00:08:24,280 - INFO - message received from os, Source App is Claude - Google Chrome
+2026-04-02 00:08:25,081 - INFO - \U0001f5bc\ufe0f OCR extracted 551 chars from image
+2026-04-02 00:08:25,085 - INFO - \U0001f50d [IMAGE-OCR] Running security analysis (551 chars)...
+2026-04-02 00:08:25,086 - INFO - \u2705 [IMAGE-OCR] Detection complete:
+2026-04-02 00:08:25,087 - INFO -    Action:   ALLOWED
+2026-04-02 00:08:25,087 - INFO -    Severity: 0.00
+2026-04-02 00:08:25,087 - INFO -    Summary:  No sensitive data detected
+2026-04-02 00:08:25,087 - INFO -    Cache size: 2
+2026-04-02 00:08:50,459 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 00:08:50,461 - INFO - encrypted text is ENC:gAAAAABpzWY66CHJ_dyXG_492sYxYKi3i6WdNF72g3rcH9...
+2026-04-02 00:08:50,462 - INFO - Copied From clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 00:08:50,463 - INFO - \u2705 [TEXT] Using cached detection result
+2026-04-02 00:08:50,513 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 00:08:54,651 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-02 00:08:54,651 - WARNING -    Reason: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-02 00:08:54,651 - WARNING -    Severity: 1.00
+2026-04-02 00:08:54,651 - WARNING -    Destination: Claude - Google Chrome
+2026-04-02 00:08:54,653 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-02 00:08:54,653 - INFO - \U0001f4e6 Original Payload:
+2026-04-02 00:08:54,653 - INFO -    Hostname: SHINY
+2026-04-02 00:08:54,654 - INFO -    Source: clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 00:08:54,654 - INFO -    Destination: Claude - Google Chrome
+2026-04-02 00:08:54,654 - INFO -    Data length: 29276 chars
+2026-04-02 00:08:54,654 - INFO -    Severity: 1.00
+2026-04-02 00:08:54,654 - INFO -    Action: BLOCKED
+2026-04-02 00:08:54,659 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-02 00:08:54,669 - INFO - \u2705 Block notification shown
+2026-04-02 00:08:54,702 - INFO - message received from os, Source App is Claude - Google Chrome
+2026-04-02 00:08:54,719 - INFO - \u2705 Payload sent successfully
+2026-04-02 00:09:00,624 - INFO - message received from os, Source App is Claude - Google Chrome
+2026-04-02 00:09:00,625 - INFO - Copied From Claude - Google Chrome
+2026-04-02 00:09:01,022 - INFO - \U0001f5bc\ufe0f Image: 2560×1368 px, ~118 KB — running OCR...
+2026-04-02 00:09:01,510 - INFO - message received from os, Source App is Claude - Google Chrome
+2026-04-02 00:09:02,384 - INFO - \U0001f5bc\ufe0f OCR extracted 551 chars from image
+2026-04-02 00:09:02,387 - INFO - \U0001f50d [IMAGE-OCR] Running security analysis (551 chars)...
+2026-04-02 00:09:02,388 - INFO - \u2705 [IMAGE-OCR] Detection complete:
+2026-04-02 00:09:02,388 - INFO -    Action:   ALLOWED
+2026-04-02 00:09:02,388 - INFO -    Severity: 0.00
+2026-04-02 00:09:02,389 - INFO -    Summary:  No sensitive data detected
+2026-04-02 00:09:02,389 - INFO -    Cache size: 3
+2026-04-02 00:09:07,884 - INFO - message received from os, Source App is Snipping Tool
+2026-04-02 00:09:08,045 - INFO - message received from os, Source App is Snipping Tool
+2026-04-02 00:09:10,329 - INFO - message received from os, Source App is Snipping Tool
+2026-04-02 00:09:47,075 - INFO - message received from os, Source App is Unknown Application
+2026-04-02 00:18:40,849 - INFO - message received from os, Source App is WhatsApp
+2026-04-02 00:18:51,324 - INFO - message received from os, Source App is IOMP_Batch8_Project_PPT_Final.pptx - PowerPoint
+2026-04-02 00:19:00,552 - INFO - message received from os, Source App is WhatsApp
+2026-04-02 00:19:16,276 - INFO - message received from os, Source App is IOMP_Batch8_Project_PPT_Final.pptx - PowerPoint
+2026-04-02 00:27:44,316 - INFO - message received from os, Source App is IOMP_Review2_ClipboardDLP.pptx  -  Protected View - PowerPoint
+2026-04-02 00:27:44,322 - INFO - encrypted text is ENC:gAAAAABpzWqo2Doxj8c3CyRlLLWzT_6LrE0G86gP2AHBD_...
+2026-04-02 00:27:44,326 - INFO - Copied From IOMP_Review2_ClipboardDLP.pptx  -  Protected View - PowerPoint
+2026-04-02 00:27:44,327 - INFO - \U0001f50d [TEXT] Running security analysis (88 chars)...
+2026-04-02 00:27:44,328 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-02 00:27:44,328 - INFO -    Action:   ALLOWED
+2026-04-02 00:27:44,328 - INFO -    Severity: 0.00
+2026-04-02 00:27:44,328 - INFO -    Summary:  No sensitive data detected
+2026-04-02 00:27:44,328 - INFO -    Cache size: 4
+2026-04-02 00:27:44,378 - INFO - message received from os, Source App is IOMP_Review2_ClipboardDLP.pptx  -  Protected View - PowerPoint
+2026-04-02 00:27:44,442 - INFO - message received from os, Source App is IOMP_Review2_ClipboardDLP.pptx  -  Protected View - PowerPoint
+2026-04-02 00:28:14,414 - INFO - Decrypted text ready for paste
+2026-04-02 00:28:14,415 - INFO - Destination: IOMP_Batch8_Project_PPT_Final.pptx - PowerPoint
+2026-04-02 00:28:14,415 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-02 00:28:14,416 - INFO - \U0001f4e6 Original Payload:
+2026-04-02 00:28:14,416 - INFO -    Hostname: SHINY
+2026-04-02 00:28:14,416 - INFO -    Source: IOMP_Review2_ClipboardDLP.pptx  -  Protected View - PowerPoint
+2026-04-02 00:28:14,416 - INFO -    Destination: IOMP_Batch8_Project_PPT_Final.pptx - PowerPoint
+2026-04-02 00:28:14,416 - INFO -    Data length: 88 chars
+2026-04-02 00:28:14,416 - INFO -    Severity: 0.00
+2026-04-02 00:28:14,416 - INFO -    Action: ALLOWED
+2026-04-02 00:28:14,418 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-02 00:28:14,444 - INFO - \u2705 Payload sent successfully
+2026-04-02 00:28:14,952 - INFO - \u2705 Encrypted clipboard restored
+2026-04-02 00:29:45,014 - INFO - Decrypted text ready for paste
+2026-04-02 00:29:45,014 - INFO - Destination: WhatsApp
+2026-04-02 00:29:45,017 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-02 00:29:45,017 - INFO - \U0001f4e6 Original Payload:
+2026-04-02 00:29:45,017 - INFO -    Hostname: SHINY
+2026-04-02 00:29:45,018 - INFO -    Source: IOMP_Review2_ClipboardDLP.pptx  -  Protected View - PowerPoint
+2026-04-02 00:29:45,018 - INFO -    Destination: WhatsApp
+2026-04-02 00:29:45,018 - INFO -    Data length: 88 chars
+2026-04-02 00:29:45,018 - INFO -    Severity: 0.00
+2026-04-02 00:29:45,018 - INFO -    Action: ALLOWED
+2026-04-02 00:29:45,019 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-02 00:29:45,047 - INFO - \u2705 Payload sent successfully
+2026-04-02 00:29:45,560 - INFO - \u2705 Encrypted clipboard restored
+2026-04-02 00:30:02,584 - INFO - \U0001f6d1 Clipboard monitoring stopped
+2026-04-02 06:06:48,026 - INFO - Clipboard Agent Initialized
+2026-04-02 06:06:48,026 - INFO - Key Generated - Secret Key is : <cryptography.fernet.Fernet object at 0x0000023E0FD791D0>
+2026-04-02 06:06:48,026 - INFO - \u2705 Using LRU Cache (max 1000 entries)
+2026-04-02 06:06:48,209 - INFO - Registered Windows Class
+2026-04-02 06:06:48,210 - INFO - Clipboard Monitoring Started
+2026-04-02 06:06:48,211 - INFO - Created Window - The hwnd id is 854326
+2026-04-02 06:09:56,286 - INFO - message received from os, Source App is Select DLP Policy to change | Clipboard DLP - Google Chrome
+2026-04-02 06:09:56,286 - INFO - Copied From Select DLP Policy to change | Clipboard DLP - Google Chrome
+2026-04-02 06:09:57,458 - INFO - \U0001f5bc\ufe0f Image: 2560×1368 px, ~271 KB — running OCR...
+2026-04-02 06:09:59,414 - INFO - \U0001f5bc\ufe0f OCR extracted 1138 chars from image
+2026-04-02 06:09:59,416 - INFO - \U0001f50d [IMAGE-OCR] Running security analysis (1138 chars)...
+2026-04-02 06:09:59,420 - INFO - \u2705 [IMAGE-OCR] Detection complete:
+2026-04-02 06:09:59,421 - INFO -    Action:   ALLOWED
+2026-04-02 06:09:59,421 - INFO -    Severity: 0.00
+2026-04-02 06:09:59,421 - INFO -    Summary:  No sensitive data detected
+2026-04-02 06:09:59,421 - INFO -    Cache size: 1
+2026-04-02 06:10:07,148 - INFO - message received from os, Source App is Snipping Tool Overlay
+2026-04-02 06:10:14,033 - INFO - message received from os, Source App is Select DLP Policy to change | Clipboard DLP - Google Chrome
+2026-04-02 06:10:14,964 - INFO - message received from os, Source App is Select DLP Policy to change | Clipboard DLP - Google Chrome
+2026-04-02 06:10:18,766 - INFO - message received from os, Source App is Snipping Tool
+2026-04-02 06:10:18,892 - INFO - message received from os, Source App is Snipping Tool
+2026-04-02 06:10:20,660 - INFO - message received from os, Source App is Snipping Tool
+2026-04-02 06:14:32,729 - INFO - message received from os, Source App is Clipboard DLP | Zero-Trust Security - Google Chrome
+2026-04-02 06:14:33,737 - INFO - message received from os, Source App is Clipboard DLP | Zero-Trust Security - Google Chrome
+2026-04-02 06:14:36,714 - INFO - message received from os, Source App is Snipping Tool
+2026-04-02 06:14:39,336 - INFO - message received from os, Source App is Snipping Tool
+2026-04-02 06:16:26,165 - INFO - message received from os, Source App is Snipping Tool
+2026-04-02 06:24:58,126 - INFO - message received from os, Source App is Unknown Application
+2026-04-02 06:26:12,043 - INFO - \U0001f6d1 Clipboard monitoring stopped
+2026-04-02 06:26:22,217 - INFO - Clipboard Agent Initialized
+2026-04-02 06:26:22,217 - INFO - Key Generated - Secret Key is : <cryptography.fernet.Fernet object at 0x000001D77D86D1D0>
+2026-04-02 06:26:22,217 - INFO - \u2705 Using LRU Cache (max 1000 entries)
+2026-04-02 06:26:22,395 - INFO - Registered Windows Class
+2026-04-02 06:26:22,396 - INFO - Clipboard Monitoring Started
+2026-04-02 06:26:22,396 - INFO - Created Window - The hwnd id is 1444016
+2026-04-02 06:27:40,941 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 06:27:40,943 - INFO - encrypted text is ENC:gAAAAABpzb8ENTU8sm7jUUMYA9rNhoUU_T97FbUSHDvaJG...
+2026-04-02 06:27:40,943 - INFO - Copied From clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 06:27:40,945 - INFO - \U0001f50d [TEXT] Running security analysis (29788 chars)...
+2026-04-02 06:27:40,986 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-02 06:27:40,986 - INFO -    Action:   BLOCKED
+2026-04-02 06:27:40,986 - INFO -    Severity: 1.00
+2026-04-02 06:27:40,986 - INFO -    Summary:  [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-02 06:27:40,986 - INFO -    Cache size: 1
+2026-04-02 06:27:41,031 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 06:28:09,454 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-02 06:28:09,454 - WARNING -    Reason: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-02 06:28:09,454 - WARNING -    Severity: 1.00
+2026-04-02 06:28:09,455 - WARNING -    Destination: Claude - Google Chrome
+2026-04-02 06:28:09,469 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-02 06:28:09,470 - INFO - \U0001f4e6 Original Payload:
+2026-04-02 06:28:09,470 - INFO -    Hostname: SHINY
+2026-04-02 06:28:09,470 - INFO -    Source: clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 06:28:09,472 - INFO -    Destination: Claude - Google Chrome
+2026-04-02 06:28:09,473 - INFO -    Data length: 29788 chars
+2026-04-02 06:28:09,473 - INFO -    Severity: 1.00
+2026-04-02 06:28:09,474 - INFO -    Action: BLOCKED
+2026-04-02 06:28:09,484 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-02 06:28:09,505 - INFO - message received from os, Source App is Claude - Google Chrome
+2026-04-02 06:28:09,523 - INFO - \u2705 Payload sent successfully
+2026-04-02 06:28:09,531 - INFO - \u2705 Block notification shown
+2026-04-02 06:28:57,584 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-02 06:28:57,584 - WARNING -    Reason: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-02 06:28:57,584 - WARNING -    Severity: 1.00
+2026-04-02 06:28:57,584 - WARNING -    Destination: ChatGPT - Google Chrome
+2026-04-02 06:28:57,586 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-02 06:28:57,586 - INFO - \U0001f4e6 Original Payload:
+2026-04-02 06:28:57,587 - INFO -    Hostname: SHINY
+2026-04-02 06:28:57,587 - INFO -    Source: Claude - Google Chrome
+2026-04-02 06:28:57,587 - INFO -    Destination: ChatGPT - Google Chrome
+2026-04-02 06:28:57,587 - INFO -    Data length: 29788 chars
+2026-04-02 06:28:57,587 - INFO -    Severity: 1.00
+2026-04-02 06:28:57,587 - INFO -    Action: BLOCKED
+2026-04-02 06:28:57,591 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-02 06:28:57,612 - INFO - \u2705 Block notification shown
+2026-04-02 06:28:57,632 - INFO - \u2705 Payload sent successfully
+2026-04-02 06:28:57,635 - INFO - message received from os, Source App is ChatGPT - Google Chrome
+2026-04-02 06:29:04,232 - INFO - message received from os, Source App is ChatGPT - Google Chrome
+2026-04-02 06:29:04,232 - INFO - Copied From ChatGPT - Google Chrome
+2026-04-02 06:29:05,115 - INFO - message received from os, Source App is ChatGPT - Google Chrome
+2026-04-02 06:29:05,244 - INFO - \U0001f5bc\ufe0f Image: 2560×1368 px, ~150 KB — running OCR...
+2026-04-02 06:29:06,505 - INFO - \U0001f5bc\ufe0f OCR extracted 628 chars from image
+2026-04-02 06:29:06,507 - INFO - \U0001f50d [IMAGE-OCR] Running security analysis (628 chars)...
+2026-04-02 06:29:06,508 - INFO - \u2705 [IMAGE-OCR] Detection complete:
+2026-04-02 06:29:06,508 - INFO -    Action:   ALLOWED
+2026-04-02 06:29:06,508 - INFO -    Severity: 0.00
+2026-04-02 06:29:06,508 - INFO -    Summary:  No sensitive data detected
+2026-04-02 06:29:06,508 - INFO -    Cache size: 2
+2026-04-02 06:36:21,259 - INFO - \U0001f6d1 Clipboard monitoring stopped
+2026-04-02 06:36:33,166 - INFO - Clipboard Agent Initialized
+2026-04-02 06:36:33,166 - INFO - Key Generated - Secret Key is : <cryptography.fernet.Fernet object at 0x00000224771391D0>
+2026-04-02 06:36:33,166 - INFO - \u2705 Using LRU Cache (max 1000 entries)
+2026-04-02 06:36:33,357 - INFO - Registered Windows Class
+2026-04-02 06:36:33,357 - INFO - Clipboard Monitoring Started
+2026-04-02 06:36:33,358 - INFO - Created Window - The hwnd id is 788652
+2026-04-02 06:36:38,052 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 06:36:38,054 - INFO - encrypted text is ENC:gAAAAABpzcEezdLIf_n_7JI6ocYTuux8_fj118Oi51oBy-...
+2026-04-02 06:36:38,054 - INFO - Copied From clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 06:36:38,056 - INFO - \U0001f50d [TEXT] Running security analysis (29913 chars)...
+2026-04-02 06:36:38,088 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-02 06:36:38,088 - INFO -    Action:   BLOCKED
+2026-04-02 06:36:38,088 - INFO -    Severity: 1.00
+2026-04-02 06:36:38,088 - INFO -    Summary:  [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-02 06:36:38,088 - INFO -    Cache size: 1
+2026-04-02 06:36:38,106 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 06:40:45,937 - INFO - message received from os, Source App is Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-02 06:40:45,937 - INFO - Copied From Select Clipboard Log to change | Clipboard DLP - Google Chrome
+2026-04-02 06:40:47,070 - INFO - \U0001f5bc\ufe0f Image: 2560×1368 px, ~327 KB — running OCR...
+2026-04-02 06:40:50,635 - INFO - \U0001f5bc\ufe0f OCR extracted 2415 chars from image
+2026-04-02 06:40:50,638 - INFO - \U0001f50d [IMAGE-OCR] Running security analysis (2415 chars)...
+2026-04-02 06:40:50,642 - INFO - \u2705 [IMAGE-OCR] Detection complete:
+2026-04-02 06:40:50,642 - INFO -    Action:   ALLOWED
+2026-04-02 06:40:50,642 - INFO -    Severity: 0.00
+2026-04-02 06:40:50,642 - INFO -    Summary:  No sensitive data detected
+2026-04-02 06:40:50,642 - INFO -    Cache size: 2
+2026-04-02 06:40:51,216 - INFO - message received from os, Source App is mynewproject - Antigravity - home.html
+2026-04-02 06:43:38,579 - INFO - \U0001f6d1 Clipboard monitoring stopped
+2026-04-02 06:46:38,935 - INFO - Clipboard Agent Initialized
+2026-04-02 06:46:38,935 - INFO - Key Generated - Secret Key is : <cryptography.fernet.Fernet object at 0x000001CB9A1951D0>
+2026-04-02 06:46:38,936 - INFO - \u2705 Using LRU Cache (max 1000 entries)
+2026-04-02 06:46:39,151 - INFO - Registered Windows Class
+2026-04-02 06:46:39,151 - INFO - Clipboard Monitoring Started
+2026-04-02 06:46:39,152 - INFO - Created Window - The hwnd id is 1509574
+2026-04-02 06:46:40,170 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 06:46:40,172 - INFO - encrypted text is ENC:gAAAAABpzcN4hjKnnsdt_Q15OyvY4oSL0NEDxz53LPdRXz...
+2026-04-02 06:46:40,173 - INFO - Copied From clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 06:46:40,175 - INFO - \U0001f50d [TEXT] Running security analysis (29913 chars)...
+2026-04-02 06:46:40,217 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-02 06:46:40,217 - INFO -    Action:   BLOCKED
+2026-04-02 06:46:40,217 - INFO -    Severity: 1.00
+2026-04-02 06:46:40,217 - INFO -    Summary:  [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-02 06:46:40,217 - INFO -    Cache size: 1
+2026-04-02 06:46:40,225 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 06:46:45,414 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-02 06:46:45,414 - WARNING -    Reason: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-02 06:46:45,414 - WARNING -    Severity: 1.00
+2026-04-02 06:46:45,415 - WARNING -    Destination: ChatGPT - Google Chrome
+2026-04-02 06:46:45,420 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-02 06:46:45,420 - INFO - \U0001f4e6 Original Payload:
+2026-04-02 06:46:45,420 - INFO -    Hostname: SHINY
+2026-04-02 06:46:45,421 - INFO -    Source: clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 06:46:45,421 - INFO -    Destination: ChatGPT - Google Chrome
+2026-04-02 06:46:45,422 - INFO -    Data length: 29913 chars
+2026-04-02 06:46:45,422 - INFO -    Severity: 1.00
+2026-04-02 06:46:45,422 - INFO -    Action: BLOCKED
+2026-04-02 06:46:45,428 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-02 06:46:45,463 - INFO - \u2705 Block notification shown
+2026-04-02 06:46:45,466 - INFO - \u2705 Payload sent successfully
+2026-04-02 06:46:45,466 - INFO - message received from os, Source App is ChatGPT - Google Chrome
+2026-04-02 06:47:09,478 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 06:47:09,479 - INFO - encrypted text is ENC:gAAAAABpzcOVvhwDCAf8vwG4KrAhF4d4F2iw3ma7N1_4S5...
+2026-04-02 06:47:09,531 - INFO - message received from os, Source App is clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 06:47:12,177 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-02 06:47:12,177 - WARNING -    Reason: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-02 06:47:12,177 - WARNING -    Severity: 1.00
+2026-04-02 06:47:12,177 - WARNING -    Destination: Claude - Google Chrome
+2026-04-02 06:47:12,198 - INFO - \u2705 Block notification shown
+2026-04-02 06:47:12,202 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-02 06:47:12,203 - INFO - \U0001f4e6 Original Payload:
+2026-04-02 06:47:12,203 - INFO -    Hostname: SHINY
+2026-04-02 06:47:12,203 - INFO -    Source: clipboard_monitor.py - mynewproject - Visual Studio Code
+2026-04-02 06:47:12,203 - INFO -    Destination: Claude - Google Chrome
+2026-04-02 06:47:12,203 - INFO -    Data length: 29913 chars
+2026-04-02 06:47:12,203 - INFO -    Severity: 1.00
+2026-04-02 06:47:12,203 - INFO -    Action: BLOCKED
+2026-04-02 06:47:12,209 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-02 06:47:12,228 - INFO - message received from os, Source App is Claude - Google Chrome
+2026-04-02 06:47:12,267 - INFO - \u2705 Payload sent successfully
+2026-04-02 06:55:21,793 - INFO - message received from os, Source App is Test Credit Card Account Numbers - Google Chrome
+2026-04-02 06:55:21,804 - INFO - encrypted text is ENC:gAAAAABpzcWBq8PQDWkB3P8iqEAIVUP7tChAQFJMdaHCxU...
+2026-04-02 06:55:21,805 - INFO - Copied From Test Credit Card Account Numbers - Google Chrome
+2026-04-02 06:55:21,806 - INFO - \U0001f50d [TEXT] Running security analysis (208 chars)...
+2026-04-02 06:55:21,810 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-02 06:55:21,810 - INFO -    Action:   BLOCKED
+2026-04-02 06:55:21,811 - INFO -    Severity: 1.00
+2026-04-02 06:55:21,811 - INFO -    Summary:  [BLOCKED] Multiple patterns: Credit Card, Credit Card, Credit Card | Severity: 100% | Policy: Block Credit Cards to chat apps
+2026-04-02 06:55:21,811 - INFO -    Cache size: 2
+2026-04-02 06:55:21,859 - INFO - message received from os, Source App is Test Credit Card Account Numbers - Google Chrome
+2026-04-02 06:55:36,166 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-02 06:55:36,166 - WARNING -    Reason: [BLOCKED] Multiple patterns: Credit Card, Credit Card, Credit Card | Severity: 100% | Policy: Block Credit Cards to chat apps
+2026-04-02 06:55:36,166 - WARNING -    Severity: 1.00
+2026-04-02 06:55:36,167 - WARNING -    Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-02 06:55:36,168 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-02 06:55:36,169 - INFO - \U0001f4e6 Original Payload:
+2026-04-02 06:55:36,169 - INFO -    Hostname: SHINY
+2026-04-02 06:55:36,169 - INFO -    Source: Test Credit Card Account Numbers - Google Chrome
+2026-04-02 06:55:36,169 - INFO -    Destination: *Income tax filing for PAN Card is ( - Notepad
+2026-04-02 06:55:36,169 - INFO -    Data length: 208 chars
+2026-04-02 06:55:36,169 - INFO -    Severity: 1.00
+2026-04-02 06:55:36,169 - INFO -    Action: BLOCKED
+2026-04-02 06:55:36,172 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-02 06:55:36,189 - INFO - \u2705 Block notification shown
+2026-04-02 06:55:36,195 - INFO - \u2705 Payload sent successfully
+2026-04-02 06:55:36,217 - INFO - message received from os, Source App is *Income tax filing for PAN Card is ( - Notepad
+2026-04-02 06:55:51,466 - INFO - \U0001f6d1 Clipboard monitoring stopped
+2026-04-02 10:00:36,217 - INFO - Clipboard Agent Initialized
+2026-04-02 10:00:36,218 - INFO - Key Generated - Secret Key is : <cryptography.fernet.Fernet object at 0x0000023AA96051D0>
+2026-04-02 10:00:36,218 - INFO - \u2705 Using LRU Cache (max 1000 entries)
+2026-04-02 10:00:36,399 - INFO - Registered Windows Class
+2026-04-02 10:00:36,399 - INFO - Clipboard Monitoring Started
+2026-04-02 10:00:36,401 - INFO - Created Window - The hwnd id is 7473332
+2026-04-02 10:01:46,343 - INFO - message received from os, Source App is security_callback.py - mynewproject - Visual Studio Code
+2026-04-02 10:01:46,345 - INFO - encrypted text is ENC:gAAAAABpzfEyjk_K06IyX7PFiLG5luw5r6FqaYZ3HiFOYN...
+2026-04-02 10:01:46,346 - INFO - Copied From security_callback.py - mynewproject - Visual Studio Code
+2026-04-02 10:01:46,364 - INFO - \U0001f50d [TEXT] Running security analysis (33176 chars)...
+2026-04-02 10:01:46,419 - INFO - \u2705 [TEXT] Detection complete:
+2026-04-02 10:01:46,419 - INFO -    Action:   BLOCKED
+2026-04-02 10:01:46,419 - INFO -    Severity: 1.00
+2026-04-02 10:01:46,419 - INFO -    Summary:  [BLOCKED] Multiple patterns: Source Code, Database Connection String, Database Connection String | Severity: 100% | Policy: Block Source Code
+2026-04-02 10:01:46,419 - INFO -    Cache size: 1
+2026-04-02 10:01:46,432 - INFO - message received from os, Source App is security_callback.py - mynewproject - Visual Studio Code
+2026-04-02 10:02:31,057 - WARNING - \U0001f6ab PASTE BLOCKED!
+2026-04-02 10:02:31,057 - WARNING -    Reason: [BLOCKED] Multiple patterns: Source Code, Database Connection String, Database Connection String | Severity: 100% | Policy: Block Source Code
+2026-04-02 10:02:31,057 - WARNING -    Severity: 1.00
+2026-04-02 10:02:31,058 - WARNING -    Destination: Claude - Google Chrome
+2026-04-02 10:02:31,064 - INFO - 
+\U0001f4e1 Preparing to send to Django...
+2026-04-02 10:02:31,065 - INFO - \U0001f4e6 Original Payload:
+2026-04-02 10:02:31,065 - INFO -    Hostname: SHINY
+2026-04-02 10:02:31,065 - INFO -    Source: security_callback.py - mynewproject - Visual Studio Code
+2026-04-02 10:02:31,067 - INFO -    Destination: Claude - Google Chrome
+2026-04-02 10:02:31,067 - INFO -    Data length: 33176 chars
+2026-04-02 10:02:31,068 - INFO -    Severity: 1.00
+2026-04-02 10:02:31,068 - INFO -    Action: BLOCKED
+2026-04-02 10:02:31,086 - INFO - \U0001f4e1 Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-02 10:02:31,108 - INFO - message received from os, Source App is Claude - Google Chrome
+2026-04-02 10:02:31,130 - INFO - \u2705 Payload sent successfully
+2026-04-02 10:02:31,133 - INFO - \u2705 Block notification shown
+2026-04-02 10:05:59,875 - INFO - \U0001f6d1 Clipboard monitoring stopped
+2026-04-10 06:04:02,903 - INFO - Clipboard Agent Initialized
+2026-04-10 06:04:02,903 - INFO - Key Generated - Secret Key is : <cryptography.fernet.Fernet object at 0x00000209B4C40F50>
+2026-04-10 06:04:02,903 - INFO - \u2705 Using LRU Cache (max 1000 entries)
+2026-04-10 06:04:03,068 - INFO - Registered Windows Class
+2026-04-10 06:04:03,068 - INFO - Clipboard Monitoring Started
+2026-04-10 06:04:03,070 - INFO - Created Window - The hwnd id is 722798
+2026-04-10 06:05:28,126 - INFO - message received from os, Source App is admin.py - mynewproject - Visual Studio Code
+2026-04-10 06:05:28,128 - INFO - encrypted text is ENC:gAAAAABp2EXQeFLvetO1rktqBxbASPlI9eq80U46700Duj...
+2026-04-10 06:05:28,128 - INFO - Copied From admin.py - mynewproject - Visual Studio Code
+2026-04-10 06:05:28,130 - INFO - [TEXT] Running security analysis (24817 chars)...
+2026-04-10 06:05:28,158 - INFO -    [TEXT] Detection complete:
+2026-04-10 06:05:28,159 - INFO -    Action:   BLOCKED
+2026-04-10 06:05:28,159 - INFO -    Severity: 1.00
+2026-04-10 06:05:28,159 - INFO -    Summary:  [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-10 06:05:28,159 - INFO -    Cache size: 1
+2026-04-10 06:05:28,205 - INFO - message received from os, Source App is admin.py - mynewproject - Visual Studio Code
+2026-04-10 06:05:40,871 - WARNING -    PASTE BLOCKED!
+2026-04-10 06:05:40,871 - WARNING -    Reason: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-10 06:05:40,871 - WARNING -    Severity: 1.00
+2026-04-10 06:05:40,871 - WARNING -    Destination: Claude - Google Chrome
+2026-04-10 06:05:40,873 - INFO - 
+ Preparing to send to Django...
+2026-04-10 06:05:40,879 - INFO -  Original Payload:
+2026-04-10 06:05:40,879 - INFO -    Hostname: SHINY
+2026-04-10 06:05:40,880 - INFO -    Source: admin.py - mynewproject - Visual Studio Code
+2026-04-10 06:05:40,881 - INFO -    Destination: Claude - Google Chrome
+2026-04-10 06:05:40,881 - INFO -    Data length: 24817 chars
+2026-04-10 06:05:40,882 - INFO -    Severity: 1.00
+2026-04-10 06:05:40,882 - INFO -    Action: BLOCKED
+2026-04-10 06:05:40,892 - INFO -  Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-10 06:05:40,922 - INFO - message received from os, Source App is Claude - Google Chrome
+2026-04-10 06:05:40,928 - INFO -  Payload sent successfully
+2026-04-10 06:05:40,940 - INFO - \u2705 Block notification shown
+2026-04-10 06:05:51,437 - WARNING -    PASTE BLOCKED!
+2026-04-10 06:05:51,438 - WARNING -    Reason: [BLOCKED] Source Code detected | Severity: 100% | Policy: Block Source Code
+2026-04-10 06:05:51,438 - WARNING -    Severity: 1.00
+2026-04-10 06:05:51,438 - WARNING -    Destination: ChatGPT - Google Chrome
+2026-04-10 06:05:51,440 - INFO - 
+ Preparing to send to Django...
+2026-04-10 06:05:51,440 - INFO -  Original Payload:
+2026-04-10 06:05:51,441 - INFO -    Hostname: SHINY
+2026-04-10 06:05:51,441 - INFO -    Source: Claude - Google Chrome
+2026-04-10 06:05:51,441 - INFO -    Destination: ChatGPT - Google Chrome
+2026-04-10 06:05:51,441 - INFO -    Data length: 24817 chars
+2026-04-10 06:05:51,441 - INFO -    Severity: 1.00
+2026-04-10 06:05:51,441 - INFO -    Action: BLOCKED
+2026-04-10 06:05:51,447 - INFO -  Sending encrypted payload to http://127.0.0.1:8001/api/log...
+2026-04-10 06:05:51,463 - INFO - \u2705 Block notification shown
+2026-04-10 06:05:51,489 - INFO - message received from os, Source App is ChatGPT - Google Chrome
+2026-04-10 06:05:51,494 - INFO -  Payload sent successfully
+2026-04-10 06:06:59,219 - INFO -  Clipboard monitoring stopped

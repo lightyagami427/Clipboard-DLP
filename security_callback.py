@@ -1,22 +1,4 @@
-"""
-security_callback.py — Redesigned DLP Engine (v3)
-#updated
 
-Architecture:
-  Step 1: Regex match          → raw_severity (base_severity)
-  Step 2: Context check        → if context present, use base_severity; else no_context_severity
-  Step 3: Entropy/validation   → penalise ambiguous numeric data
-  Step 4: Policy evaluation    → blocked_dest boost to 1.0; allowed_sources reduce to <0.5
-  Step 5: Final decision       → severity >= 0.5 → BLOCKED; < 0.5 → ALLOWED
-  
-Design Decisions:
-  - No WARN action: only BLOCK or ALLOW (binary, clear)
-  - No hardcoded destinations: everything driven by DB policies
-  - No blocked_destinations → policy blocks ALL destinations (firewall default-deny)
-  - blocked_destinations specified → those get BLOCKED; others also BLOCKED by default
-  - allowed_sources → if source is trusted, severity * 0.4 (drops below 0.5 → ALLOWED)
-  - Confidence removed; severity shown as percentage (e.g. 85%)
-"""
 
 import re
 import math
@@ -25,9 +7,6 @@ from typing import Dict, List, Tuple, Optional
 from collections import namedtuple, Counter, defaultdict
 
 
-# ─────────────────────────────────────────────
-# DATA STRUCTURES
-# ─────────────────────────────────────────────
 
 DetectionRule = namedtuple('DetectionRule', [
     'name',
@@ -35,9 +14,9 @@ DetectionRule = namedtuple('DetectionRule', [
     'regex_pattern',
     'validator',
     'context_keywords',
-    'base_severity',        # severity when regex match + context present
-    'no_context_severity',  # severity when regex matches but NO context
-    'requires_context',     # if True, drop finding entirely if no context
+    'base_severity',        
+    'no_context_severity',  
+    'requires_context',     
 ])
 
 Finding = namedtuple('Finding', [
@@ -45,15 +24,11 @@ Finding = namedtuple('Finding', [
     'category',
     'value',
     'position',
-    'severity',             # 0.0–1.0 (displayed as % in UI)
+    'severity',             
     'has_context',
     'validated',
 ])
 
-
-# ─────────────────────────────────────────────
-# UTILITY
-# ─────────────────────────────────────────────
 
 def calculate_entropy(text: str) -> float:
     """Shannon entropy — low entropy = repetitive = likely not real data"""
@@ -65,9 +40,6 @@ def calculate_entropy(text: str) -> float:
     return -sum((n / total) * math.log2(n / total) for n in counts.values())
 
 
-# ─────────────────────────────────────────────
-# VALIDATORS
-# ─────────────────────────────────────────────
 
 def validate_luhn(number: str) -> bool:
     """Luhn checksum — standard credit card validation"""
@@ -633,12 +605,22 @@ class PolicyEngine:
             return self._build_result(findings, categories, base_severity,
                                       'ALLOWED', [], 'No policies configured')
 
-        # ── Find matching policies (category + severity filter)
+        # ── Find matching policies (category + optional target_rules filter)
         matching_policies = []
+        detected_rule_names = {f.rule_name for f in findings}
+
         for p in policies:
             policy_cat = CATEGORY_ALIASES.get(getattr(p, 'category', 'ALL'), 'ALL')
             if policy_cat not in ('ALL', 'CUSTOM') and policy_cat not in categories:
                 continue  # category mismatch
+
+            # ── Precision filter: if target_rules is set, only match those specific types
+            target_rules_raw = getattr(p, 'target_rules', '') or ''
+            if target_rules_raw.strip():
+                policy_targets = {r.strip() for r in target_rules_raw.split(',') if r.strip()}
+                if not policy_targets.intersection(detected_rule_names):
+                    continue  # none of the detected types match this policy's targets
+
             matching_policies.append(p)
 
         if not matching_policies:

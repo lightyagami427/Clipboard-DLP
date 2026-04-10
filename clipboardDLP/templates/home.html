@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clipboard DLP | Zero-Trust Security</title>
+    <title>Clipboard DLP</title>
+    <link rel="icon" type="image/png" href="/static/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -234,18 +235,14 @@
     </nav>
 
     <div class="hero">
-        <h1>Zero-Trust Clipboard Sentinel</h1>
+        <h1>Clipboard Sentinel</h1>
         <p class="tagline">
             Real‑time data loss prevention with hybrid encryption, digital signatures, and policy enforcement across 15+ sensitive data categories.
         </p>
         <div class="stats">
             <div class="stat-card">
-                <div class="stat-number">0</div>
+                <div class="stat-number">{{ blocked_logs }}</div>
                 <div class="stat-label">Threats Blocked</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">0</div>
-                <div class="stat-label">Encrypted Ops</div>
             </div>
             <div class="stat-card">
                 <div class="stat-number">Active</div>
@@ -268,7 +265,6 @@
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px;">
                 <span class="security-badge"><i class="fas fa-key"></i> Hybrid RSA-2048 + Fernet</span>
-                <span><i class="fas fa-chart-line"></i> Risk posture: LOW</span>
             </div>
             <div style="margin-top: 16px; font-size: 0.75rem; color: #94a3b8; text-align: center;">
                 <i class="fas fa-info-circle"></i> Clipboard data encrypted in transit and at rest.

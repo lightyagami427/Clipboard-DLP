@@ -1,6 +1,7 @@
 from django.db import models
 from encrypted_model_fields.fields import EncryptedTextField
 import re
+import hashlib
 # Create your models here.
 class ClipboardLog(models.Model):
     system_name=models.CharField(max_length=100,db_index=True)
@@ -45,6 +46,22 @@ class ClipboardLog(models.Model):
     # Add this to track WHICH pure-DB policy triggered the action # updated
     policy_applied = models.CharField(max_length=200, blank=True, null=True, help_text="Name of the DLP Policy that triggered this action") # updated
 
+    # Tamper-detection: SHA-256 hash of immutable fields
+    log_hash = models.CharField(
+        max_length=64,
+        blank=True,
+        help_text="SHA-256 integrity hash — recomputed on save, verified by admin action"
+    )
+
+    def compute_hash(self):
+        """Compute a SHA-256 fingerprint of the log's immutable fields."""
+        raw = f"{self.system_name}|{self.source_app}|{self.destination_app}|{self.action_status}|{self.severity_score}"
+        return hashlib.sha256(raw.encode('utf-8')).hexdigest()
+
+    def save(self, *args, **kwargs):
+        # Always (re)compute the hash before saving so it reflects current values.
+        self.log_hash = self.compute_hash()
+        super().save(*args, **kwargs)
     # def get_redacted_content(self):
     #     """Dynamic Data Masking: Hides sensitive data from the Django Admin"""
     #     if not self.copied_text:
@@ -127,6 +144,14 @@ class DLPPolicy(models.Model):
     priority=models.IntegerField(default=10, help_text="Higher = evaluated first")
     blocked_destinations = models.TextField(blank=True, help_text="Comma-separated blocked destination apps")
     allowed_sources = models.TextField(blank=True, help_text="Comma-separated allowed destination apps (If destination is in neither list, it is BLOCKED by default)")
+    target_rules = models.TextField(
+        blank=True,
+        help_text=(
+            "Optional — Comma-separated list of specific data types this policy applies to. "
+            "E.g. 'Aadhaar Card, PAN Card'. "
+            "Leave BLANK to target ALL data types in the selected Category."
+        )
+    )
     # #updated: min_severity removed — threshold is hardcoded at 50% in PolicyEngine
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -151,3 +176,25 @@ class DLPPolicy(models.Model):
         return [s.strip().lower() for s in self.allowed_sources.split(',') if s.strip()]
 
 
+
+
+class AuditEvent(models.Model):
+    """Immutable record of any tampering or security-relevant admin action."""
+    EVENT_CHOICES = [
+        ('DELETE_ATTEMPT',  'Deletion Attempted'),
+        ('HASH_TAMPERED',   'Hash Mismatch — Tampered'),
+        ('HASH_OK',         'Integrity Verified — OK'),
+    ]
+    event_type  = models.CharField(max_length=30, choices=EVENT_CHOICES, db_index=True)
+    log_id      = models.IntegerField(help_text='ID of the ClipboardLog row involved')
+    performed_by = models.CharField(max_length=150, default='admin')
+    detail      = models.TextField(blank=True)
+    timestamp   = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ['-timestamp']
+        verbose_name = 'Audit Event'
+        verbose_name_plural = 'Audit Events'
+
+    def __str__(self):
+        return f"[{self.event_type}] Log #{self.log_id} — {self.timestamp.strftime('%Y-%m-%d %H:%M:%S')}"

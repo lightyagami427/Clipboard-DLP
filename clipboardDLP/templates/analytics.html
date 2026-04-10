@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analytics Dashboard | Clipboard DLP</title>
+    <title>Clipboard DLP</title>
+    <link rel="icon" type="image/png" href="/static/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -242,9 +243,9 @@
             type: 'line',
             data: {
                 labels: chartData.severity_timeline.map(d => d.date),
-                datasets: [{ label: 'Avg Severity', data: chartData.severity_timeline.map(d => d.avg_severity), borderColor: '#f97316', fill: false }]
+                datasets: [{ label: 'Avg Severity %', data: chartData.severity_timeline.map(d => +(d.avg_severity * 100).toFixed(1)), borderColor: '#f97316', fill: false }]
             },
-            options: { responsive: true, scales: { y: { min: 0, max: 1, grid: { color: '#334155' } }, x: { ticks: { color: '#94a3b8' } } } }
+            options: { responsive: true, scales: { y: { min: 0, max: 100, grid: { color: '#334155' }, ticks: { callback: value => value + '%' } }, x: { ticks: { color: '#94a3b8' } } } }
         });
 
         new Chart(document.getElementById('actionPieChart'), {

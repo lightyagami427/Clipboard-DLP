@@ -1,0 +1,121 @@
+{% extends "admin/base.html" %}
+{% load i18n %}
+
+{% block title %}Clipboard DLP{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:_('Django administration') }}</a></h1>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="icon" type="image/png" href="/static/favicon.png?v=2">
+<style>
+  /* ── Block counter badge strip ── */
+  #dlp-block-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 20px;
+    background: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid rgba(239, 68, 68, 0.25);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 12px;
+  }
+  #dlp-block-strip .dlp-badge-label {
+    color: #94a3b8;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 2px;
+  }
+  .dlp-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 20px;
+    padding: 3px 12px;
+    color: #f87171;
+    font-weight: 700;
+    font-size: 12px;
+    transition: all 0.3s ease;
+  }
+  .dlp-counter.today {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(239, 68, 68, 0.55);
+    color: #fca5a5;
+  }
+  .dlp-counter .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 5px #ef4444;
+    animation: pulse-dot 1.5s infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+  .dlp-divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(100, 116, 139, 0.4);
+  }
+  .dlp-timestamp {
+    color: #475569;
+    font-size: 10px;
+    margin-left: auto;
+  }
+</style>
+<script>
+  document.title = "Clipboard DLP";
+  document.addEventListener("DOMContentLoaded", function () {
+    document.title = "Clipboard DLP";
+
+    // ── Inject the badge strip just below the header ──
+    const strip = document.createElement('div');
+    strip.id = 'dlp-block-strip';
+    strip.innerHTML = `
+      <span class="dlp-badge-label">🛡 DLP Live</span>
+      <div class="dlp-counter today" id="today-counter">
+        <span class="dot"></span>
+        <span id="today-val">–</span>&nbsp;Blocked Today
+      </div>
+      <div class="dlp-divider"></div>
+      <div class="dlp-counter" id="total-counter">
+        <span id="total-val">–</span>&nbsp;Total Blocked
+      </div>
+      <span class="dlp-timestamp" id="badge-ts"></span>
+    `;
+
+    // Insert right after <body> / nav bar — Django admin wraps in #header
+    const header = document.getElementById('header');
+    if (header && header.parentNode) {
+      header.parentNode.insertBefore(strip, header.nextSibling);
+    } else {
+      document.body.prepend(strip);
+    }
+
+    function loadStats() {
+      fetch('/api/stats/')
+        .then(r => r.json())
+        .then(data => {
+          document.getElementById('today-val').textContent = data.today_blocked;
+          document.getElementById('total-val').textContent = data.total_blocked;
+          const now = new Date();
+          document.getElementById('badge-ts').textContent =
+            'Last updated ' + now.toLocaleTimeString();
+        })
+        .catch(() => {});
+    }
+
+    loadStats();
+    setInterval(loadStats, 30000); // refresh every 30 s
+  });
+</script>
+{% endblock %}

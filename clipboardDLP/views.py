@@ -18,6 +18,14 @@ from django.utils import timezone
 from datetime import timedelta
 
 
+def admin_stats(request):
+    """Lightweight JSON endpoint for the admin nav block-counter badge."""
+    today_start = timezone.now().replace(hour=0, minute=0, second=0, microsecond=0)
+    today_blocked  = ClipboardLog.objects.filter(action_status='BLOCKED', timestamp__gte=today_start).count()
+    total_blocked  = ClipboardLog.objects.filter(action_status='BLOCKED').count()
+    return JsonResponse({'today_blocked': today_blocked, 'total_blocked': total_blocked})
+
+
 def analytics_dashboard(request):
     """Analytics dashboard with charts and statistics"""
     
@@ -99,7 +107,8 @@ def analytics_dashboard(request):
 
 def home_view(request):
     """Renders the beautiful landing page"""
-    return render(request, 'home.html')
+    blocked_logs = ClipboardLog.objects.filter(action_status='BLOCKED').count()
+    return render(request, 'home.html', {'blocked_logs': blocked_logs})
 
 # ==========================================
 # POLICY MANAGEMENT VIEWS
@@ -216,10 +225,10 @@ def load_django_private_key():
                 password=None,
                 backend=default_backend()
             )
-        print("✅ Django private key loaded")
+        print(" Django private key loaded")
         return private_key
     except Exception as e:
-        print(f"❌ Failed to load Django private key: {e}")
+        print(f" Failed to load Django private key: {e}")
         return None
 
 
@@ -232,10 +241,10 @@ def load_agent_public_key():
                 f.read(),
                 backend=default_backend()
             )
-        print("✅ Agent public key loaded")
+        print(" Agent public key loaded")
         return public_key
     except Exception as e:
-        print(f"❌ Failed to load Agent public key: {e}")
+        print(f" Failed to load Agent public key: {e}")
         return None
 
 
@@ -270,7 +279,7 @@ def log_clipboard(request):
         signature = data.get("signature")
         sender = data.get("sender", "Unknown")
         
-        print(f"\n📥 Encrypted payload received from: {sender}")
+        print(f"\n Encrypted payload received from: {sender}")
         
         # Check if keys are loaded
         if not DJANGO_PRIVATE_KEY or not AGENT_PUBLIC_KEY:
@@ -292,10 +301,10 @@ def log_clipboard(request):
                 )
             )
             
-            print(f"✅ Session key decrypted")
+            print(f" Session key decrypted")
         
         except Exception as e:
-            print(f"❌ Session key decryption failed: {e}")
+            print(f" Session key decryption failed: {e}")
             return JsonResponse({"error": "Session key decryption failed"}, status=400)
         
         # ===== STEP 2: Decrypt Payload (Fernet) =====
@@ -308,10 +317,10 @@ def log_clipboard(request):
             # Decrypt payload
             payload_bytes = cipher.decrypt(encrypted_payload_bytes)
             
-            print(f"✅ Payload decrypted successfully")
+            print(f" Payload decrypted successfully")
         
         except Exception as e:
-            print(f"❌ Payload decryption failed: {e}")
+            print(f" Payload decryption failed: {e}")
             return JsonResponse({"error": "Payload decryption failed"}, status=400)
         
         # ===== STEP 3: Verify Signature =====
@@ -330,11 +339,11 @@ def log_clipboard(request):
                 hashes.SHA256()
             )
             
-            print(f"✅ Signature verified - payload authentic")
+            print(f" Signature verified - payload authentic")
             signature_valid = True
         
         except Exception as e:
-            print(f"⚠️ Signature verification failed: {e}")
+            print(f" Signature verification failed: {e}")
             signature_valid = False
         
         # Parse payload
@@ -344,14 +353,14 @@ def log_clipboard(request):
         current_time = time.time()
         
         if current_time - payload_time > 60:
-            print(f"🚨 REPLAY ATTACK BLOCKED! Payload is {current_time - payload_time:.0f} seconds old.")
+            print(f" REPLAY ATTACK BLOCKED! Payload is {current_time - payload_time:.0f} seconds old.")
             return JsonResponse({"error": "Timestamp expired. Possible replay attack."}, status=400)
 
         # 2. Nonce Verification (Reject duplicates)
         nonce = payload.get("nonce")
         if nonce:
             if nonce in seen_nonces:
-                print(f"🚨 REPLAY ATTACK BLOCKED! Duplicate nonce '{nonce}' detected.")
+                print(f" REPLAY ATTACK BLOCKED! Duplicate nonce '{nonce}' detected.")
                 return JsonResponse({"error": "Duplicate request. Possible replay attack."}, status=400)
             
             seen_nonces.add(nonce)
@@ -360,7 +369,7 @@ def log_clipboard(request):
             if len(seen_nonces) > 10000:
                 seen_nonces.clear() 
         else:
-            print("⚠️ Warning: Payload did not contain a nonce.")
+            print(" Warning: Payload did not contain a nonce.")
         
         # ===== STEP 4: Extract Data =====
         hostname = payload.get("hostname", "Unknown")
@@ -387,7 +396,7 @@ def log_clipboard(request):
             signature_verified=signature_valid,
         )
         
-        print(f"✅ Log saved: ID={log.id}")
+        print(f" Log saved: ID={log.id}")
         print(f"   Severity: {severity_score}, Action: {action_status}")
         print(f"   Encrypted: True, Verified: {signature_valid}\n")
         
@@ -403,7 +412,7 @@ def log_clipboard(request):
         return JsonResponse({"error": "Invalid JSON"}, status=400)
     
     except Exception as e:
-        print(f"❌ Error saving log: {e}")
+        print(f" Error saving log: {e}")
         import traceback
         traceback.print_exc()
         return JsonResponse({"error": str(e)}, status=500)
